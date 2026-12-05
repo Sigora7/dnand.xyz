@@ -1,0 +1,19 @@
+filters:
+  and:
+    - file.inFolder("work")
+    - file.ext == "md"
+    - 'file.name != "index"'
+    - 'status != "archived"'
+views:
+  - type: table
+    name: Index
+    order:
+      - title
+      - year
+      - stack
+      - status
+    sort:
+      - property: year
+        direction: DESC
+      - property: file.name
+        direction: ASC

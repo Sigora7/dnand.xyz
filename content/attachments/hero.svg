@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" role="img" aria-label="Abstract line drawing of connected network routes crossing a contour map.">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a64b38" stop-opacity="0"/>
+      <stop offset=".18" stop-color="#a64b38" stop-opacity=".6"/>
+      <stop offset=".82" stop-color="#a64b38" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#a64b38" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#d9d0c2" stroke-width="1">
+    <path d="M0 52C120 20 180 84 300 72S470 14 590 34s190 86 410 44"/>
+    <path d="M0 96C130 62 190 126 310 112S480 54 600 74s190 86 400 44"/>
+    <path d="M0 140C140 106 200 170 320 156S490 98 610 118s180 86 390 44"/>
+    <path d="M0 184C150 150 210 214 330 200S500 142 620 162s170 86 380 44"/>
+    <path d="M0 228C160 194 220 258 340 244S510 186 630 206s160 86 370 44"/>
+  </g>
+  <g fill="none" stroke="url(#fade)" stroke-width="2.2" stroke-linecap="round">
+    <path d="M18 206C160 150 230 228 356 160S548 48 668 92s196 104 318 26"/>
+    <path d="M18 186C150 232 246 120 370 158S536 222 664 168s190-96 318-58" stroke="#c08a3e" opacity=".55"/>
+    <path d="M18 224C188 176 204 62 372 84s212 152 358 118 178-106 258-86" stroke="#a64b38" opacity=".7"/>
+  </g>
+  <g fill="#f7f2ea" stroke="#a64b38" stroke-width="2">
+    <circle cx="228" cy="135" r="5"/>
+    <circle cx="372" cy="84" r="5"/>
+    <circle cx="536" cy="222" r="5"/>
+    <circle cx="668" cy="92" r="5"/>
+    <circle cx="826" cy="166" r="5"/>
+  </g>
+  <g fill="#948b7e" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="1.4">
+    <text x="240" y="126">AS 64512</text>
+    <text x="384" y="74">203.0.113.0/24</text>
+    <text x="548" y="240">tx · 1.2 Gb/s</text>
+    <text x="680" y="82">next-hop</text>
+    <text x="838" y="186">rtt 14 ms</text>
+  </g>
+</svg>
