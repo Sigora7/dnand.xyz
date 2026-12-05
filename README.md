@@ -73,7 +73,7 @@ Connect the repository in Cloudflare Pages with:
 |---|---|
 | Production branch | the repo default branch (`main` or `v5`) |
 | Framework preset | None |
-| Build command | `git fetch --unshallow && npx quartz plugin install && npx quartz build` |
+| Build command | `(git fetch --unshallow \|\| true) && npx quartz plugin install && npx quartz build` |
 | Build output directory | `public` |
 | Environment variable | `NODE_VERSION=22.22.0` |
 
