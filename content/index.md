@@ -1,64 +1,105 @@
 ---
 title: dnand
-description: IT support, networking, and applied AI — a working portfolio and study garden.
-date: 2026-12-05
+description: Research notes on networks, systems, and applied AI — reading, work, and chess.
+date: 2026-12-06
 ---
 
-<div class="hero">
-  <p class="eyebrow">IT support · networking · applied AI</p>
-  <h1>Notes on networks, systems, and the <em>space between</em>.</h1>
+<div class="home-intro">
+  <p class="eyebrow">Research notes · networks · systems</p>
+  <h1>I study networks, systems, and the models we build to understand them.</h1>
   <p class="lede">
-    I’m a computer science graduate who builds small, working systems at the
-    intersection of IT support, networking, and applied AI — and documents the
-    working-out. The projects are here; so are the notes that made them.
+    I’m David. This is a working notebook: what I’m reading, what I’m building,
+    and the questions I’m carrying between the two. The projects are here, but the
+    reading is the point.
   </p>
-  <div class="hero-actions">
-    <a class="button" href="#work">Selected work <span aria-hidden="true">↘</span></a>
-    <a class="text-link" href="./notes/">Read the notes</a>
+  <p class="home-links">
+    <a href="./library/">Library</a>
+    <a href="./notes/">Garden</a>
+    <a href="./work/">Work</a>
+    <a href="./chess" data-router-ignore>Chess</a>
+    <a href="./about">About</a>
+  </p>
+</div>
+
+<section class="home-section">
+  <div class="section-head">
+    <h2>Currently reading</h2>
+    <a class="section-link" href="./library/">All entries →</a>
   </div>
-</div>
-
-<figure class="hero-art">
-  <img src="./attachments/hero.svg" alt="Abstract line drawing of connected network routes crossing a contour map." />
-  <figcaption>A route is a story about where something is going.</figcaption>
-</figure>
-
-<div class="section-head" id="work">
-  <h2>Selected work</h2>
-  <span class="count">03 projects</span>
-</div>
-
-<div class="cards">
-  <article class="card">
-    <a class="card-cover" href="./work/aegisnet" aria-label="AegisNet AI Network Defense">
-      <img src="./attachments/aegisnet-dashboard.png" alt="AegisNet detection dashboard with incident timeline, severity breakdown, and attack techniques." />
+  <div class="shelf">
+    <a class="shelf-row" href="./library/all-the-pretty-horses">
+      <span class="shelf-type">Novel</span>
+      <span class="shelf-title">All the Pretty Horses</span>
+      <span class="shelf-author">Cormac McCarthy</span>
+      <span class="shelf-status">reading</span>
     </a>
-    <p class="card-kicker">Networking · security · AI</p>
-    <h3><a href="./work/aegisnet">AegisNet</a></h3>
-    <p>An AI-assisted network defense console that turns packet flows into ranked, explainable incidents — with evidence and a next step, not just an anomaly score.</p>
-    <p class="card-meta"><span>2026</span><span>Python</span><span>scikit-learn</span><span>FastAPI</span></p>
-  </article>
-
-  <article class="card">
-    <a class="card-cover" href="./work/triagepilot" aria-label="TriagePilot AI Helpdesk Copilot">
-      <img src="./attachments/triagepilot-dashboard.png" alt="TriagePilot helpdesk queue with ticket categories, priorities, and review state." />
+    <a class="shelf-row" href="./library/the-binary-speaks">
+      <span class="shelf-type">Paper</span>
+      <span class="shelf-title">The Binary Speaks</span>
+      <span class="shelf-author">Sakthidharan et al.</span>
+      <span class="shelf-status">reading</span>
     </a>
-    <p class="card-kicker">IT support · AI · automation</p>
-    <h3><a href="./work/triagepilot">TriagePilot</a></h3>
-    <p>A local-first Tier-1 copilot that classifies tickets, cites runbook steps, redacts PII, and drafts a reply for a human to approve. No auto-send.</p>
-    <p class="card-meta"><span>2026</span><span>Python</span><span>TF-IDF</span><span>FastAPI</span></p>
-  </article>
-
-  <article class="card">
-    <a class="card-cover" href="./work/redthread" aria-label="RedThread Authorized Lab Reporting">
-      <img src="./attachments/redthread-dashboard.png" alt="RedThread authorized lab dashboard with severity counts and a findings table." />
+    <a class="shelf-row" href="./library/modular-manifolds">
+      <span class="shelf-type">Essay</span>
+      <span class="shelf-title">Modular Manifolds</span>
+      <span class="shelf-author">Jeremy Bernstein</span>
+      <span class="shelf-status">reading</span>
     </a>
-    <p class="card-kicker">Security · reporting · guardrails</p>
-    <h3><a href="./work/redthread">RedThread</a></h3>
-    <p>An authorized-lab reporting console that refuses out-of-scope targets, normalizes findings to OWASP/CWE, and produces a remediation-ready report.</p>
-    <p class="card-meta"><span>2026</span><span>Python</span><span>FastAPI</span><span>OWASP</span></p>
-  </article>
-</div>
+  </div>
+</section>
+
+<section class="home-columns">
+  <div>
+    <h2>Interests</h2>
+    <p>
+      Network measurement and routing, the Linux layer underneath, and applied AI
+      where it has to survive contact with real telemetry. Lately: malware analysis
+      as a vision problem, incident triage as a human-in-the-loop problem, and the
+      difference between a model that predicts well and one that explains.
+    </p>
+    <p class="home-aside">
+      <a href="./notes/networking/">Networking notes</a> ·
+      <a href="./notes/systems/">Systems notes</a> ·
+      <a href="./work/">Projects</a>
+    </p>
+  </div>
+  <div class="chess-home">
+    <h2>Chess</h2>
+    <p>
+      A running record of rating, openings, and what I’m studying. Chess.com:
+      <span class="mono">@sigora7</span>. The account is being reactivated; the log
+      will fill in after the next calibration.
+    </p>
+    <p class="home-aside"><a href="./chess" data-router-ignore>Progress log →</a></p>
+  </div>
+</section>
+
+<section class="home-section" id="work">
+  <div class="section-head">
+    <h2>Selected work</h2>
+    <span class="count">03 projects</span>
+  </div>
+  <div class="work-list">
+    <a class="work-row" href="./work/aegisnet">
+      <span class="work-year">2026</span>
+      <span class="work-title">AegisNet</span>
+      <span class="work-note">AI-assisted network defense: signatures, anomaly detection, and incident-level triage.</span>
+      <span class="work-stack">Python · scikit-learn</span>
+    </a>
+    <a class="work-row" href="./work/triagepilot">
+      <span class="work-year">2026</span>
+      <span class="work-title">TriagePilot</span>
+      <span class="work-note">Local-first helpdesk copilot with cited runbooks, PII redaction, and human approval.</span>
+      <span class="work-stack">Python · TF-IDF</span>
+    </a>
+    <a class="work-row" href="./work/redthread">
+      <span class="work-year">2026</span>
+      <span class="work-title">RedThread</span>
+      <span class="work-note">Scope-aware authorized-lab reporting with OWASP/CWE normalization and guardrails.</span>
+      <span class="work-stack">Python · OWASP</span>
+    </a>
+  </div>
+</section>
 
 <div class="home-note-grid">
   <div>

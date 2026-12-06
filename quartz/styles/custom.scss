@@ -1175,6 +1175,341 @@ article {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Research notebook home: text-forward, no project thumbnails.
+// ---------------------------------------------------------------------------
+
+.home-intro {
+  max-width: 760px;
+  padding-top: 2.6rem;
+}
+
+.home-intro h1 {
+  margin: 0;
+  font-family: var(--headerFont);
+  font-size: clamp(2.5rem, 4.2vw, 3.65rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.home-intro .lede {
+  max-width: 62ch;
+  margin: 1.3rem 0 0;
+  color: var(--gray);
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.25rem;
+  margin: 1.5rem 0 0;
+  font-family: var(--codeFont);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-links a {
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--lightgray);
+  color: var(--darkgray);
+  text-decoration: none;
+}
+
+.home-links a:hover {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.home-section {
+  margin-top: 3.4rem;
+}
+
+.home-section .section-head {
+  margin: 0 0 1rem;
+  padding-top: 1.1rem;
+}
+
+.section-link {
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.section-link:hover {
+  color: var(--secondary);
+}
+
+.shelf {
+  border-top: 1px solid var(--lightgray);
+}
+
+.shelf-row {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr) 11rem 4.8rem;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--lightgray);
+  text-decoration: none;
+}
+
+.shelf-type,
+.shelf-author,
+.shelf-status {
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.shelf-status {
+  text-align: right;
+}
+
+.shelf-title {
+  color: var(--dark);
+  font-family: var(--headerFont);
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.shelf-row:hover .shelf-title {
+  color: var(--secondary);
+}
+
+.home-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 3rem;
+  margin-top: 3.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--lightgray);
+}
+
+.home-columns h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--headerFont);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.home-columns p {
+  margin: 0 0 0.7rem;
+  color: var(--gray);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.home-aside {
+  font-family: var(--codeFont);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.home-aside a {
+  color: var(--darkgray);
+  border-bottom: 1px solid var(--lightgray);
+  text-decoration: none;
+}
+
+.home-aside a:hover {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.chess-home {
+  padding-left: 2rem;
+  border-left: 1px solid var(--lightgray);
+}
+
+.work-list {
+  border-top: 1px solid var(--lightgray);
+}
+
+.work-row {
+  display: grid;
+  grid-template-columns: 3.8rem 9rem minmax(0, 1fr) 10rem;
+  gap: 1.1rem;
+  align-items: baseline;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--lightgray);
+  text-decoration: none;
+}
+
+.work-year,
+.work-stack {
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.work-title {
+  color: var(--dark);
+  font-family: var(--headerFont);
+  font-size: 1.12rem;
+}
+
+.work-note {
+  color: var(--gray);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.work-row:hover .work-title {
+  color: var(--secondary);
+}
+
+body[data-slug="chess"] .sidebar.right .graph {
+  display: none;
+}
+
+@media all and (min-width: 801px) {
+  body[data-slug="chess"] .markdown-rendered td:first-child,
+  body[data-slug="chess"] .markdown-rendered td:nth-child(2) {
+    white-space: nowrap;
+  }
+}
+
+// Chess dashboard
+.chess-dashboard {
+  margin: 1.5rem 0 2rem;
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--lightgray);
+  background: color-mix(in srgb, var(--lightgray) 22%, transparent);
+}
+
+.chess-status {
+  margin: 0;
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chess-ratings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.1rem 0;
+}
+
+.chess-rating {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.chess-rating span {
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chess-rating b {
+  color: var(--dark);
+  font-family: var(--headerFont);
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.chess-rating small {
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.56rem;
+}
+
+.chess-dashboard.is-inactive .chess-chart-wrap {
+  display: none;
+}
+
+.chess-dashboard.is-inactive .chess-ratings {
+  margin-bottom: 0;
+}
+
+.chess-chart-wrap {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lightgray);
+}
+
+.chess-chart {
+  display: block;
+  width: 100%;
+  height: 180px;
+}
+
+.chess-chart-note {
+  margin: 0.5rem 0 0;
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+@media all and ($mobile) {
+  .home-intro {
+    padding-top: 1.8rem;
+  }
+
+  .home-intro h1 {
+    font-size: clamp(2.3rem, 10vw, 3.1rem);
+  }
+
+  .shelf-row {
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+    row-gap: 0.15rem;
+  }
+
+  .shelf-author,
+  .shelf-status {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .home-columns {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .chess-home {
+    padding-top: 1.2rem;
+    padding-left: 0;
+    border-top: 1px solid var(--lightgray);
+    border-left: 0;
+  }
+
+  .work-row {
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+    row-gap: 0.2rem;
+  }
+
+  .work-note,
+  .work-stack {
+    grid-column: 2;
+  }
+
+  .chess-ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
