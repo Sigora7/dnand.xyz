@@ -1455,6 +1455,23 @@ body[data-slug="chess"] .sidebar.right .graph {
   height: 180px;
 }
 
+body[data-slug="chess"] .markdown-rendered img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.2rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lightgray);
+}
+
+.chess-extra {
+  margin: 0.6rem 0 0;
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
 .chess-chart-note {
   margin: 0.5rem 0 0;
   color: var(--gray);
