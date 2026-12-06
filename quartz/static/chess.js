@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   const root = document.getElementById("chess-dashboard");
   if (!root) return;
 
@@ -15,7 +15,7 @@
   function setRating(control, last, best) {
     const value = root.querySelector(`[data-rating="${control}"]`);
     const bestEl = root.querySelector(`[data-best="${control}"]`);
-    if (value) value.textContent = last ? String(last) : "—";
+    if (value) value.textContent = last ? String(last) : "â€”";
     if (bestEl) bestEl.textContent = best ? `best ${best}` : "";
   }
 
@@ -50,7 +50,7 @@
     const line = document.createElementNS(ns, "polyline");
     line.setAttribute("points", coords.join(" "));
     line.setAttribute("fill", "none");
-    line.setAttribute("stroke", "var(--secondary, #a64b38)");
+    line.setAttribute("stroke", "var(--secondary, #2f5d57)");
     line.setAttribute("stroke-width", "2");
     line.setAttribute("stroke-linecap", "round");
     line.setAttribute("stroke-linejoin", "round");
@@ -61,10 +61,10 @@
     dot.setAttribute("cx", String(width - pad));
     dot.setAttribute("cy", coords[coords.length - 1].split(",")[1]);
     dot.setAttribute("r", "3.5");
-    dot.setAttribute("fill", "var(--secondary, #a64b38)");
+    dot.setAttribute("fill", "var(--secondary, #2f5d57)");
     svg.appendChild(dot);
 
-    if (noteEl) noteEl.textContent = `${last.control} · ${points.length} rated games · latest ${last.rating}`;
+    if (noteEl) noteEl.textContent = `${last.control} Â· ${points.length} rated games Â· latest ${last.rating}`;
   }
 
   async function load() {
@@ -80,7 +80,7 @@
         const block = stats[map[control]];
         setRating(control, block?.last?.rating, block?.best?.rating);
       }
-      setStatus(`Chess.com · @${username} · public stats loaded`);
+      setStatus(`Chess.com Â· @${username} Â· public stats loaded`);
 
       const archives = await getJson(`https://api.chess.com/pub/player/${encodeURIComponent(username)}/games/archives`);
       const months = (archives.archives || []).slice(-6);
@@ -113,3 +113,4 @@
 
   load();
 })();
+

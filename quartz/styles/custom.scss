@@ -1510,6 +1510,224 @@ body[data-slug="chess"] .sidebar.right .graph {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Landing page: one quiet page, no sidebars, no cards.
+// ---------------------------------------------------------------------------
+
+body[data-slug="index"] .page > #quartz-body {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-areas: "grid-center" "grid-footer" !important;
+  column-gap: 0;
+  row-gap: 0;
+  padding: 0 24px;
+}
+
+body[data-slug="index"] .sidebar {
+  display: none !important;
+}
+
+body[data-slug="index"] .center {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: 0;
+  border-left: 0;
+}
+
+body[data-slug="index"] .page-header {
+  display: none;
+}
+
+body[data-slug="index"] article {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+body[data-slug="index"] footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0;
+  border-top: 0;
+}
+
+body[data-slug="index"] .center > hr,
+body[data-slug="index"] .page-footer,
+body[data-slug="index"] #quartz-body > footer {
+  display: none;
+}
+
+.home-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2.8rem 0 3rem;
+}
+
+.home-nav {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--lightgray);
+}
+
+.home-mark {
+  color: var(--dark);
+  font-family: var(--titleFont);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.home-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.15rem;
+  font-family: var(--codeFont);
+  font-size: 0.61rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-nav-links a {
+  color: var(--gray);
+  text-decoration: none;
+}
+
+.home-nav-links a:hover {
+  color: var(--secondary);
+}
+
+.home-essay {
+  padding-top: 4.4rem;
+}
+
+.home-essay .eyebrow {
+  margin-bottom: 1.2rem;
+}
+
+.home-essay h1 {
+  margin: 0;
+  font-family: var(--headerFont);
+  font-size: clamp(2.7rem, 5vw, 4.1rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.home-essay p {
+  max-width: 64ch;
+  margin: 1.35rem 0 0;
+  color: var(--darkgray);
+  font-size: 1.04rem;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.home-essay .home-lede {
+  margin-top: 1.7rem;
+  color: var(--dark);
+  font-size: 1.22rem;
+  line-height: 1.65;
+}
+
+.home-essay a {
+  color: var(--secondary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--secondary) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.home-essay a:hover {
+  color: var(--tertiary);
+  text-decoration-color: currentColor;
+}
+
+.home-signoff {
+  margin-top: 2.4rem !important;
+  color: var(--gray) !important;
+  font-family: var(--codeFont);
+  font-size: 0.62rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-signoff a {
+  color: var(--gray);
+  text-decoration: none;
+}
+
+.home-signoff a:hover {
+  color: var(--secondary);
+}
+
+.home-signoff span {
+  padding: 0 0.5rem;
+  color: var(--lightgray);
+}
+
+.home-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lightgray);
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+}
+
+.home-footer a {
+  color: var(--gray);
+  text-decoration: none;
+}
+
+.home-footer a:hover {
+  color: var(--secondary);
+}
+
+@media all and ($mobile) {
+  body[data-slug="index"] .page > #quartz-body {
+    padding: 0 22px;
+  }
+
+  .home-shell {
+    padding: 1.5rem 0 2rem;
+  }
+
+  .home-nav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .home-essay {
+    padding-top: 2.8rem;
+  }
+
+  .home-essay h1 {
+    font-size: clamp(2.35rem, 11vw, 3.1rem);
+  }
+
+  .home-essay .home-lede {
+    font-size: 1.08rem;
+  }
+
+  .home-essay p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .home-footer {
+    margin-top: 2.8rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

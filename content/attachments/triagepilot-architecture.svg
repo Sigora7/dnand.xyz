@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" role="img" aria-label="TriagePilot architecture: FastAPI and HTMX queue, PII redaction, TF-IDF classifiers, KB retrieval, draft reply and human approval.">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" role="img" aria-label="TriagePilot architecture: FastAPI and HTMX queue, PII redaction, TF-IDF classifiers, KB retrieval, draft reply and human approval.">
   <defs>
     <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0L10 5L0 10z" fill="#a64b38"/>
+      <path d="M0 0L10 5L0 10z" fill="#2f5d57"/>
     </marker>
     <style>
-      .box { fill: #f7f2ea; stroke: #d9d0c2; stroke-width: 1.2; }
-      .box-accent { fill: #f3e6df; stroke: #a64b38; stroke-width: 1.4; }
-      .label { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 1.1px; fill: #3a352f; text-transform: uppercase; }
-      .sub { font-family: "Newsreader", Georgia, serif; font-size: 13px; fill: #6e675d; }
-      .arrow { stroke: #a64b38; stroke-width: 1.4; fill: none; marker-end: url(#arrow2); }
-      .rule { stroke: #d9d0c2; stroke-width: 1; }
+      .box { fill: #eff1ec; stroke: #d9ded6; stroke-width: 1.2; }
+      .box-accent { fill: #e6ece7; stroke: #2f5d57; stroke-width: 1.4; }
+      .label { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 1.1px; fill: #1f2a24; text-transform: uppercase; }
+      .sub { font-family: "Newsreader", Georgia, serif; font-size: 13px; fill: #6b766d; }
+      .arrow { stroke: #2f5d57; stroke-width: 1.4; fill: none; marker-end: url(#arrow2); }
+      .rule { stroke: #d9ded6; stroke-width: 1; }
     </style>
   </defs>
-  <rect width="1000" height="290" fill="#f7f2ea"/>
-  <text class="sub" x="20" y="34">TriagePilot — local-first support copilot</text>
+  <rect width="1000" height="290" fill="#eff1ec"/>
+  <text class="sub" x="20" y="34">TriagePilot â€” local-first support copilot</text>
 
   <g>
     <rect class="box" x="20" y="64" width="150" height="74" rx="2"/>
@@ -24,14 +24,14 @@
   <g>
     <rect class="box-accent" x="220" y="64" width="150" height="74" rx="2"/>
     <text class="label" x="234" y="90">PII REDACTION</text>
-    <text class="sub" x="234" y="112">email · phone · IP</text>
+    <text class="sub" x="234" y="112">email Â· phone Â· IP</text>
     <text class="sub" x="234" y="130">employee ID</text>
   </g>
   <g>
     <rect class="box" x="420" y="64" width="165" height="74" rx="2"/>
     <text class="label" x="434" y="90">CLASSIFY</text>
     <text class="sub" x="434" y="112">TF-IDF + logistic</text>
-    <text class="sub" x="434" y="130">category · priority</text>
+    <text class="sub" x="434" y="130">category Â· priority</text>
   </g>
   <g>
     <rect class="box" x="635" y="64" width="165" height="74" rx="2"/>
@@ -54,9 +54,10 @@
   <g>
     <rect class="box" x="635" y="192" width="345" height="64" rx="2"/>
     <text class="label" x="649" y="218">HUMAN APPROVAL</text>
-    <text class="sub" x="649" y="240">edit / reject / approve · reviewer identity · audit trail · no send button</text>
+    <text class="sub" x="649" y="240">edit / reject / approve Â· reviewer identity Â· audit trail Â· no send button</text>
   </g>
   <path class="arrow" d="M915 138V186"/>
   <path class="rule" d="M20 276H980"/>
-  <text class="label" x="20" y="286">FIG. 01 — REDACT FIRST, CITE THE RUNBOOK, THEN LET A HUMAN APPROVE.</text>
+  <text class="label" x="20" y="286">FIG. 01 â€” REDACT FIRST, CITE THE RUNBOOK, THEN LET A HUMAN APPROVE.</text>
 </svg>
+

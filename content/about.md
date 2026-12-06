@@ -1,10 +1,10 @@
 ---
 title: About
-description: A computer science student working through networking, systems, and the craft of understanding them.
+description: A computer science graduate working through networking, systems, and the craft of understanding them.
 date: 2026-12-05
 ---
 
-I’m a computer science student with a growing focus on **networking and systems**. This site is where I keep the working-out: lab notes, explanations I wish existed when I started, and the occasional project that survives contact with a real network.
+I’m a computer science graduate with a growing focus on **networking and systems**. This site is where I keep the working-out: lab notes, explanations I wish existed when I started, and the occasional project that survives contact with a real network.
 
 ## What I’m studying
 
