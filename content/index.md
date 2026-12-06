@@ -29,7 +29,7 @@ becoming more efficient, leaner units of work.
 
 <p>
 This garden is a place to show a bit of what makes me an efficient node in
-the network of the national workforce — the notes I keep, the systems I
+the network of the national workforce: the notes I keep, the systems I
 build, and the questions I’m still working through. It is less a resume
 than a working record of how I think.
 </p>
