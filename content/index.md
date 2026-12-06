@@ -12,6 +12,7 @@ date: 2026-12-06
 <a href="./notes/">Notes</a>
 <a href="./work/">Work</a>
 <a href="./about">About</a>
+<a href="./cv">CV</a>
 <a href="./chess" data-router-ignore>Chess</a>
 </div>
 </nav>
