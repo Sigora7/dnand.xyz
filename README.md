@@ -2,7 +2,7 @@
 
 A personal study garden and working portfolio for networking and computer science, built with [Quartz 5](https://quartz.jzhao.xyz/) from an Obsidian vault.
 
-The design is an original warm-paper editorial notebook: Fraunces display type, Newsreader body text, IBM Plex Mono metadata, terracotta accents, an index rail, and a graph/backlink margin on note pages. It is inspired by the personal-web tradition of [ewan.my](https://ewan.my/) and [aarnphm.xyz](https://aarnphm.xyz/) without copying their themes, assets, or code.
+
 
 ## Stack
 

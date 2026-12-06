@@ -29,4 +29,4 @@ I learn by building the smallest thing that can surprise me, then writing down w
 - The garden: [notes](/notes/)
 - CV: [available on request](/cv)
 
-This site is built with [Quartz](https://quartz.jzhao.xyz/) from an Obsidian vault. The design is original; the garden is inspired by the personal-web tradition of [ewan.my](https://ewan.my/) and [aarnphm.xyz](https://aarnphm.xyz/).
+

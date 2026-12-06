@@ -14,4 +14,4 @@ A working shelf, not a finished bibliography. These are the things currently sha
 
 ## How I keep this
 
-Each entry is a normal Obsidian note with `type`, `author`, `year`, `status`, and `link` frontmatter. When something leaves the shelf, I change `status` and link the note from the next project or essay that used it.
+Each entry is a note with `type`, `author`, `year`, `status`, and `link` frontmatter. When something leaves the shelf, I change `status` and link the note from the next project or essay that used it.
