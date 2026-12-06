@@ -1,6 +1,6 @@
 ---
 title: dnand
-description: David Nnanna — computer science graduate in Raleigh, North Carolina. A personal garden on technology, networks, and systems.
+description: David Nnanna, a computer science graduate in Raleigh, North Carolina. A personal garden on technology, networks, and systems.
 date: 2026-12-06
 ---
 
