@@ -1,11 +1,9 @@
 ---
 title: Chess
-description: A running record of Chess.com rating, openings, study, and what changed.
+description: Chess.com rating progression and record.
 date: 2026-12-06
 tags: [chess, log]
 ---
-
-Chess is the other place where I practice making decisions with incomplete information. This page is a log, not a highlight reel: rating progression, what I’m studying, and the games that changed the plan.
 
 ## Current record
 
@@ -26,20 +24,8 @@ Chess is the other place where I practice making decisions with incomplete infor
 
 ## Progression log
 
-| Date | Control | Rating | Games | Note |
-|---|---|---|---:|---|
-| 2026-12-06 | Rapid | 1608 | 146 | Baseline after reactivation; best 1677. |
-| 2026-12-06 | Blitz | 1583 | 450 | Baseline after reactivation; best 1639. |
-| 2026-12-06 | Bullet | 1360 | 3001 | Baseline after reactivation; best 1541. |
-|  |  |  |  |  |
-
-## What I’m studying
-
-- **Less bullet, more classical.** Bullet rewards a kind of speed I do not want to train right now. Rapid and longer games make the mistakes legible.
-- **Opening discipline.** A small repertoire, played from understanding rather than memory; review the first ten moves after each game.
-- **Endgame conversion.** The part of the game that most resembles debugging: fewer pieces, clearer dependencies, no place to hide.
-- **Analysis habit.** One annotated game is worth more than ten unexamined wins.
-
-## How this page updates
-
-The ratings and progression chart are generated from the public [Chess.com API](https://www.chess.com/news/view/published-data-api) with `python scripts/fetch_chess.py`. The manual log is for the things the API cannot see: openings, study themes, and what changed. No private account data is used.
+| Date | Control | Rating | Games |
+|---|---|---|---:|
+| 2026-12-06 | Rapid | 1608 | 146 |
+| 2026-12-06 | Blitz | 1583 | 450 |
+| 2026-12-06 | Bullet | 1360 | 3001 |
