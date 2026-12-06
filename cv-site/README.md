@@ -1,18 +1,14 @@
 # cv.dnand.xyz
 
-Standalone, print-friendly CV for David Nnanna.
+Standalone CV for David Nnanna, modeled on the layout and palette of `cv.ewan.my`.
 
-## Source of truth
+## Source
 
-The content lives in `../content/cv.md`. After editing it from the site root, regenerate this page with:
-
-```bash
-python scripts/build_cv_site.py
-```
+`index.html` and `styles.css` are hand-maintained. Keep the content in sync with `../content/cv.md` when the CV changes.
 
 ## Deploy
 
-This folder is a complete static site. It can be deployed as its own Cloudflare Pages project with no build step:
+This folder is a complete static site. Deploy it as its own Cloudflare Pages project with no build step:
 
 - Framework preset: `None`
 - Build command: leave empty
@@ -33,3 +29,7 @@ Proxy: on
 ```
 
 Cloudflare handles the TLS certificate automatically.
+
+## Photo
+
+`portrait.svg` is a placeholder. Replace it with a portrait image and update the `<img>` source in `index.html` when the real headshot is available.
