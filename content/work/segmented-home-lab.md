@@ -6,7 +6,8 @@ tags: [networking, infrastructure, vlan, lab]
 year: 2025
 role: Solo
 stack: [OPNsense, 802.1Q, Linux]
-status: ongoing
+status: archived
+unlisted: true
 ---
 
 **Question:** how much segmentation is enough to make a home lab useful without making it a second job?

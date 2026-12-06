@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-label="AegisNet pipeline: synthetic PCAP, flow features, signature rules, IsolationForest, RandomForest, fusion, incident correlation, explanations and dashboard.">
+  <defs>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#a64b38"/>
+    </marker>
+    <style>
+      .box { fill: #f7f2ea; stroke: #d9d0c2; stroke-width: 1.2; }
+      .box-accent { fill: #f3e6df; stroke: #a64b38; stroke-width: 1.4; }
+      .label { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: 1px; fill: #3a352f; text-transform: uppercase; }
+      .sub { font-family: "Newsreader", Georgia, serif; font-size: 12.5px; fill: #6e675d; }
+      .arrow { stroke: #a64b38; stroke-width: 1.4; fill: none; marker-end: url(#arrow3); }
+      .rule { stroke: #d9d0c2; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect width="1000" height="300" fill="#f7f2ea"/>
+  <text class="sub" x="20" y="34">AegisNet — flow-level detection, incident-level triage</text>
+
+  <g>
+    <rect class="box" x="20" y="60" width="130" height="70" rx="2"/>
+    <text class="label" x="34" y="86">PCAP / FLOWS</text>
+    <text class="sub" x="34" y="108">synthetic replay</text>
+    <text class="sub" x="34" y="124">no live capture</text>
+  </g>
+  <g>
+    <rect class="box" x="185" y="60" width="130" height="70" rx="2"/>
+    <text class="label" x="199" y="86">FEATURES</text>
+    <text class="sub" x="199" y="108">31 flow features</text>
+    <text class="sub" x="199" y="124">DNS/TLS/timing</text>
+  </g>
+  <g>
+    <rect class="box-accent" x="350" y="42" width="145" height="54" rx="2"/>
+    <text class="label" x="364" y="66">SIGNATURES</text>
+    <text class="sub" x="364" y="86">5 rules</text>
+  </g>
+  <g>
+    <rect class="box" x="350" y="104" width="145" height="54" rx="2"/>
+    <text class="label" x="364" y="128">ISOLATION FOREST</text>
+    <text class="sub" x="364" y="148">benign-only fit</text>
+  </g>
+  <g>
+    <rect class="box" x="350" y="166" width="145" height="54" rx="2"/>
+    <text class="label" x="364" y="190">RANDOM FOREST</text>
+    <text class="sub" x="364" y="210">synthetic labels</text>
+  </g>
+  <g>
+    <rect class="box-accent" x="535" y="104" width="120" height="62" rx="2"/>
+    <text class="label" x="549" y="128">FUSION</text>
+    <text class="sub" x="549" y="150">ranked alerts</text>
+  </g>
+  <g>
+    <rect class="box" x="695" y="104" width="135" height="62" rx="2"/>
+    <text class="label" x="709" y="128">CORRELATION</text>
+    <text class="sub" x="709" y="150">incident groups</text>
+  </g>
+  <g>
+    <rect class="box-accent" x="865" y="104" width="115" height="62" rx="2"/>
+    <text class="label" x="879" y="128">TRIAGE</text>
+    <text class="sub" x="879" y="150">ATT&amp;CK + steps</text>
+  </g>
+
+  <path class="arrow" d="M150 95H179"/>
+  <path class="arrow" d="M315 95H344"/>
+  <path class="arrow" d="M495 69H529V112"/>
+  <path class="arrow" d="M495 131H529"/>
+  <path class="arrow" d="M495 193H529V158"/>
+  <path class="arrow" d="M655 135H689"/>
+  <path class="arrow" d="M830 135H859"/>
+
+  <path class="rule" d="M20 266H980"/>
+  <text class="label" x="20" y="288">FIG. 01 — EXPLAINABLE ALERTS, NOT A WALL OF ANOMALIES. SYNTHETIC DATA ONLY.</text>
+</svg>

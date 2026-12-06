@@ -6,7 +6,8 @@ tags: [networking, bgp, routing, lab]
 year: 2026
 role: Solo
 stack: [FRRouting, Wireshark, Linux]
-status: complete
+status: archived
+unlisted: true
 ---
 
 **Question:** when two routes to the same destination disagree, what does BGP actually prefer — and how little does it take to change everyone’s mind?

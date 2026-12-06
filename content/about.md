@@ -17,6 +17,12 @@ I’m a computer science student with a growing focus on **networking and system
 
 I learn by building the smallest thing that can surprise me, then writing down what changed my mind. Notes here are living pages — they get revised as the mental model improves. If a page is marked as a lab, it usually has a topology, a method, and an honest section on what did **not** work.
 
+## Currently building
+
+- [AegisNet](/work/aegisnet) — AI-assisted network defense with signatures, anomaly detection, and incident-level triage.
+- [TriagePilot](/work/triagepilot) — a local-first helpdesk copilot with cited runbooks and human approval.
+- [RedThread](/work/redthread) — a scope-aware authorized-lab reporting console.
+
 ## Elsewhere
 
 - Email: [hello@dnand.xyz](mailto:hello@dnand.xyz)

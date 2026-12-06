@@ -10,6 +10,7 @@ These are working notes, not finished tutorials. They are organized by **folder*
 
 - [Networking](./networking/) — protocols, routing, addressing, captures
 - [Systems](./systems/) — Linux, processes, namespaces, performance
+- [Project logs](./projects/) — build decisions and failure modes
 - [All tags](/tags/)
 
 ## Start here

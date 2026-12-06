@@ -6,7 +6,8 @@ tags: [networking, tcp, measurement, lab]
 year: 2026
 role: Solo
 stack: [Linux netem, Python, Wireshark]
-status: complete
+status: archived
+unlisted: true
 ---
 
 **Question:** how do CUBIC and BBR differ when loss is introduced gradually rather than as a single cliff?

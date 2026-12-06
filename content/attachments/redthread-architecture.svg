@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" role="img" aria-label="RedThread architecture: scope file, validator, authorized lab fixture, normalizer, report and audit log.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#a64b38"/>
+    </marker>
+    <style>
+      .box { fill: #f7f2ea; stroke: #d9d0c2; stroke-width: 1.2; }
+      .box-accent { fill: #f3e6df; stroke: #a64b38; stroke-width: 1.4; }
+      .label { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 1.2px; fill: #3a352f; text-transform: uppercase; }
+      .sub { font-family: "Newsreader", Georgia, serif; font-size: 14px; fill: #6e675d; }
+      .arrow { stroke: #a64b38; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+      .rule { stroke: #d9d0c2; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect width="1000" height="260" fill="#f7f2ea"/>
+  <g>
+    <rect class="box" x="20" y="92" width="140" height="66" rx="2"/>
+    <text class="label" x="34" y="118">SCOPE</text>
+    <text class="sub" x="34" y="140">scope.yaml</text>
+  </g>
+  <g>
+    <rect class="box-accent" x="210" y="82" width="160" height="86" rx="2"/>
+    <text class="label" x="224" y="108">VALIDATOR</text>
+    <text class="sub" x="224" y="130">authorized? · CIDR</text>
+    <text class="sub" x="224" y="148">public target? refuse</text>
+  </g>
+  <g>
+    <rect class="box" x="420" y="82" width="170" height="86" rx="2"/>
+    <text class="label" x="434" y="108">LAB FIXTURE</text>
+    <text class="sub" x="434" y="130">recorded findings</text>
+    <text class="sub" x="434" y="148">or loopback probe</text>
+  </g>
+  <g>
+    <rect class="box" x="640" y="82" width="160" height="86" rx="2"/>
+    <text class="label" x="654" y="108">NORMALIZER</text>
+    <text class="sub" x="654" y="130">OWASP · CWE</text>
+    <text class="sub" x="654" y="148">evidence · severity</text>
+  </g>
+  <g>
+    <rect class="box-accent" x="850" y="52" width="130" height="64" rx="2"/>
+    <text class="label" x="864" y="78">REPORT</text>
+    <text class="sub" x="864" y="100">md / html</text>
+  </g>
+  <g>
+    <rect class="box" x="850" y="144" width="130" height="64" rx="2"/>
+    <text class="label" x="864" y="170">AUDIT LOG</text>
+    <text class="sub" x="864" y="192">who / what / when</text>
+  </g>
+
+  <path class="arrow" d="M160 125H204"/>
+  <path class="arrow" d="M370 125H414"/>
+  <path class="arrow" d="M590 125H634"/>
+  <path class="arrow" d="M800 125H830V84H844"/>
+  <path class="arrow" d="M800 125H830V176H844"/>
+  <path class="rule" d="M20 222H980"/>
+
+  <text class="label" x="20" y="244">FIG. 01 — EVERY RUN PASSES THE SAME GATE: SCOPE, THEN EVIDENCE, THEN REPORT.</text>
+  <text class="sub" x="20" y="34">RedThread — authorized lab reporting pipeline</text>
+</svg>
