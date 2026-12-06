@@ -48,6 +48,6 @@ reading, the <a href="./notes/">garden</a> is what I’m learning, and the
 </main>
 
 <footer class="home-footer">
-<span>© 2026 David Nnanna</span>
+<span>Built with Quartz and Obsidian.</span>
 </footer>
 </div>
