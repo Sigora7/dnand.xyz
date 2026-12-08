@@ -13,7 +13,6 @@ date: 2026-12-07
 <ul class="visitor-list" data-visitor-list>
 <li class="visitor-empty">Listening for other nodes.</li>
 </ul>
-<p class="visitor-note">Every visitor gets a name and a colour when they arrive. Move your cursor; you may see someone else moving through the garden.</p>
 <div class="rail-stamp" aria-hidden="true">
 <svg viewBox="0 0 120 80" width="100%" height="80"><g fill="none" stroke="currentColor" stroke-width="0.8"><circle cx="22" cy="40" r="3"/><circle cx="46" cy="24" r="3"/><circle cx="52" cy="58" r="3"/><circle cx="80" cy="34" r="3"/><circle cx="96" cy="54" r="3"/><path d="M25 39 43 26M48 27 51 55M55 56 78 36M82 35 94 52"/></g></svg>
 <span>an open tensor field</span>
@@ -25,34 +24,32 @@ date: 2026-12-07
 <ul class="presence-strip" data-presence-strip data-state="connecting" aria-label="Visitors here">
 <li class="presence-empty">connecting</li>
 </ul>
-<div class="garden-tools" aria-hidden="true">
-<span>LIVE TENSOR FIELD</span>
-<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M7 11 17 8M7 13l10 3"/></svg>
-</div>
 </div>
 
 <article class="garden-article">
 <p class="eyebrow">Raleigh, North Carolina</p>
-<h1>Hello, my<br/>name is David.</h1>
 
-<div class="tensor-banner" role="img" aria-label="Five tensor diagrams, from a scalar to a four-dimensional tensor">
-<svg viewBox="0 0 960 142" preserveAspectRatio="xMidYMid meet">
-<g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-<g transform="translate(74 28)"><path d="M18 0 34 8v17L18 33 2 25V8Z"/><path d="M2 8l16 8 16-8M18 16v17"/><circle cx="18" cy="12" r="2"/></g>
-<text x="92" y="128" text-anchor="middle" font-family="monospace" font-size="8" fill="currentColor" stroke="none" opacity="0.65">0D scalar</text>
-<g transform="translate(244 28)"><path d="M4 20C26 10 58 30 84 19 104 11 122 19 136 16"/><g fill="currentColor" stroke="none"><circle cx="8" cy="20" r="3"/><circle cx="34" cy="15" r="3"/><circle cx="62" cy="24" r="3"/><circle cx="92" cy="17" r="3"/><circle cx="120" cy="17" r="3"/><circle cx="143" cy="16" r="3"/></g></g>
-<text x="316" y="128" text-anchor="middle" font-family="monospace" font-size="8" fill="currentColor" stroke="none" opacity="0.65">1D vector</text>
-<g transform="translate(456 22)"><path d="M8 28 76 8l38 12-68 22Z"/><path d="M8 28v30l38 14 68-22V20l-38-12"/><path d="M23 32l11 4M39 27l11 4M55 22l11 4M31 45l11 4M47 40l11 4M63 35l11 4"/></g>
-<text x="500" y="128" text-anchor="middle" font-family="monospace" font-size="8" fill="currentColor" stroke="none" opacity="0.65">2D matrix</text>
-<g transform="translate(646 18)"><path d="M8 28 58 10l34 11-50 18Z"/><path d="M8 28v18l34 12 50-18V22L58 10"/><path d="M11 38 60 20l30 10-49 18Z"/><path d="M11 38v18l34 12 45-16V40L61 30"/><path d="M20 32l9 3M37 26l9 3M54 20l9 3M23 46l9 3M40 40l9 3M57 34l9 3"/></g>
-<text x="692" y="128" text-anchor="middle" font-family="monospace" font-size="8" fill="currentColor" stroke="none" opacity="0.65">3D tensor</text>
-<g transform="translate(814 14)"><path d="M28 24 78 8l30 10-50 18Z"/><path d="M28 24v32l30 12 50-18V14L78 8"/><path d="M39 32 77 20l20 7-38 12Z"/><path d="M39 32v20l20 8 38-12V27L77 20"/><path d="M28 24l-10 9v30l20 8M108 18l10 8v30l-30 12"/><path d="M18 33 8 40M118 26l8 7"/></g>
-<text x="880" y="128" text-anchor="middle" font-family="monospace" font-size="8" fill="currentColor" stroke="none" opacity="0.65">4D tensor</text>
+<div class="tensor-banner" role="img" aria-label="Tensor diagrams from one to six dimensions">
+<svg viewBox="0 0 960 260" preserveAspectRatio="xMidYMid meet">
+<defs><g id="cube"><path d="M0 7 9 2l10 5v12l-10 6L0 19Z"/><path d="M0 7l9 5 10-5M9 12v13"/></g></defs>
+<g fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(140 24)"><path d="M0 10 14 2l14 8v58L14 78 0 70Z"/><path d="M0 10l14 8 14-8M14 18v60"/></g>
+<text x="160" y="112" text-anchor="middle" font-family="monospace" font-size="10" fill="currentColor" stroke="none" opacity="0.72">1d tensor</text>
+<g transform="translate(410 24)"><path d="M0 12 82 12 104 26 22 26Z"/><path d="M0 12v52l22 14 82 0V26L82 12"/><path d="M22 26v52M46 26v52M70 26v52M0 32l22 14M0 46l22 14"/></g>
+<text x="480" y="112" text-anchor="middle" font-family="monospace" font-size="10" fill="currentColor" stroke="none" opacity="0.72">2d tensor</text>
+<g transform="translate(712 20)"><path d="M0 22 40 2l44 4-8 56-38 12L0 62Z"/><path d="M0 22 40 2l44 4-40 16Z"/><path d="M44 22v52M76 20l-38 18"/><path d="M0 22v40l38 12 46-10"/></g>
+<text x="760" y="112" text-anchor="middle" font-family="monospace" font-size="10" fill="currentColor" stroke="none" opacity="0.72">3d tensor</text>
+<g transform="translate(142 150)"><use href="#cube" x="0" y="0"/><use href="#cube" x="0" y="19"/><use href="#cube" x="0" y="38"/><use href="#cube" x="0" y="57"/><use href="#cube" x="0" y="76"/></g>
+<text x="160" y="252" text-anchor="middle" font-family="monospace" font-size="10" fill="currentColor" stroke="none" opacity="0.72">4d tensor</text>
+<g transform="translate(430 150)"><use href="#cube" x="0" y="0"/><use href="#cube" x="19" y="0"/><use href="#cube" x="38" y="0"/><use href="#cube" x="57" y="0"/><use href="#cube" x="76" y="0"/><use href="#cube" x="0" y="19"/><use href="#cube" x="19" y="19"/><use href="#cube" x="38" y="19"/><use href="#cube" x="57" y="19"/><use href="#cube" x="76" y="19"/><use href="#cube" x="0" y="38"/><use href="#cube" x="19" y="38"/><use href="#cube" x="38" y="38"/><use href="#cube" x="57" y="38"/><use href="#cube" x="76" y="38"/><use href="#cube" x="0" y="57"/><use href="#cube" x="19" y="57"/><use href="#cube" x="38" y="57"/><use href="#cube" x="57" y="57"/><use href="#cube" x="76" y="57"/></g>
+<text x="480" y="252" text-anchor="middle" font-family="monospace" font-size="10" fill="currentColor" stroke="none" opacity="0.72">5d tensor</text>
+<g transform="translate(738 138)"><use href="#cube" x="0" y="0"/><use href="#cube" x="19" y="0"/><use href="#cube" x="38" y="0"/><use href="#cube" x="57" y="0"/><use href="#cube" x="0" y="19"/><use href="#cube" x="19" y="19"/><use href="#cube" x="38" y="19"/><use href="#cube" x="57" y="19"/><use href="#cube" x="0" y="38"/><use href="#cube" x="19" y="38"/><use href="#cube" x="38" y="38"/><use href="#cube" x="57" y="38"/><use href="#cube" x="9" y="57"/><use href="#cube" x="28" y="57"/><use href="#cube" x="47" y="57"/><use href="#cube" x="66" y="57"/><use href="#cube" x="9" y="76"/><use href="#cube" x="28" y="76"/><use href="#cube" x="47" y="76"/><use href="#cube" x="66" y="76"/></g>
+<text x="790" y="252" text-anchor="middle" font-family="monospace" font-size="10" fill="currentColor" stroke="none" opacity="0.72">6d tensor</text>
 </g>
 </svg>
 </div>
 
-<p class="lede">I’m a computer science graduate living in Raleigh, North Carolina. I’m passionate about technology and how it is transforming not only the architecture of the world, but the infrastructure of our lives: we are becoming more efficient, leaner units of work.</p>
+<p class="lede"><strong>Hello, my name is David.</strong> I’m a computer science graduate living in Raleigh, North Carolina. I’m passionate about technology and how it is transforming not only the architecture of the world, but the infrastructure of our lives: we are becoming more efficient, leaner units of work.</p>
 
 <p>This garden is a place to show a bit of what makes me an efficient node in the network of the national workforce: the notes I keep, the systems I build, and the questions I’m still working through. It is less a resume than a working record of how I think.</p>
 
