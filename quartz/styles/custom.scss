@@ -2172,6 +2172,7 @@ body[data-slug="index"] article {
 .garden-shell {
   position: relative;
   z-index: 1;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: 15rem minmax(0, 42rem) 15rem;
   gap: 2.2rem;
@@ -2568,8 +2569,15 @@ body[data-slug="index"] .visitor-list li {
   }
 
   .garden-shell {
+    box-sizing: border-box;
     display: block;
+    width: 100%;
+    max-width: 100%;
     padding: 1rem 1rem 2.5rem;
+  }
+
+  body[data-slug="index"] {
+    overflow-x: hidden;
   }
 
   .garden-left {
