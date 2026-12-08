@@ -2,7 +2,7 @@
 configuration:
   pageTitle: dnand
   pageTitleSuffix: ""
-  enableSPA: true
+  enableSPA: false
   enablePopovers: true
   prefetch: viewport
   analytics: null
