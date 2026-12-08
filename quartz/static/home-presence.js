@@ -132,7 +132,7 @@
   }
 
   async function start() {
-    const guard = setTimeout(() => quiet("No other nodes are visible right now."), 12000);
+    const guard = setTimeout(() => quiet("No other nodes are visible right now."), 20000);
     try {
       const { playhtml } = await import("https://cdn.jsdelivr.net/npm/playhtml@2.17.0/+esm");
       await playhtml.init({
