@@ -27,7 +27,7 @@ I learn by building the smallest thing that can surprise me, then writing down w
 
 - Email: [hello@dnand.xyz](mailto:hello@dnand.xyz)
 - The garden: [notes](/notes/)
-- CV: [view CV](/cv)
+- CV: [view CV](https://cv.dnand.xyz)
 
 This site is built with [Quartz](https://quartz.jzhao.xyz/) from an Obsidian vault.
 
