@@ -16,6 +16,7 @@ import urllib.request
 from pathlib import Path
 
 USERNAME = "SigoraSeven"
+DISPLAY_USERNAME = "***********"
 API = "https://api.chess.com/pub/player/sigoraseven"
 ROOT = Path(__file__).resolve().parents[1]
 CHESS_MD = ROOT / "content" / "chess.md"
@@ -63,7 +64,7 @@ def build_svg(series: dict[str, list[tuple[int, int]]]) -> str:
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" '
-        f'aria-label="Chess rating progression for {USERNAME}">',
+        'aria-label="Chess rating progression">',
         f'<rect width="{width}" height="{height}" fill="transparent"/>',
     ]
     for index in range(5):
@@ -121,7 +122,7 @@ def rating_block(stats: dict) -> str:
     lines = ['<div class="chess-dashboard">']
     last_seen = stats.get("last_online")
     lines.append(
-        f'<p class="chess-status">Chess.com · <a href="https://www.chess.com/member/{USERNAME}">@{USERNAME}</a>'
+        f'<p class="chess-status">Chess.com · {DISPLAY_USERNAME}'
         f' · updated {dt.datetime.now(dt.UTC).strftime("%Y-%m-%d %H:%M UTC")}</p>'
     )
     lines.append('<div class="chess-ratings">')
@@ -191,7 +192,7 @@ def main() -> None:
     SVG_OUT.write_text(build_svg(series), encoding="utf-8")
     JSON_OUT.parent.mkdir(parents=True, exist_ok=True)
     JSON_OUT.write_text(
-        json.dumps({"username": USERNAME, "stats": stats, "series": series}, indent=2),
+        json.dumps({"username": DISPLAY_USERNAME, "stats": stats, "series": series}, indent=2),
         encoding="utf-8",
     )
 

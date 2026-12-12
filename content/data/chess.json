@@ -1,5 +1,5 @@
 {
-  "username": "SigoraSeven",
+  "username": "***********",
   "stats": {
     "chess_rapid": {
       "last": {
@@ -20,8 +20,8 @@
     },
     "chess_bullet": {
       "last": {
-        "rating": 1500,
-        "date": 1797050537,
+        "rating": 1508,
+        "date": 1797052427,
         "rd": 25
       },
       "best": {
@@ -30,7 +30,7 @@
         "game": "https://www.chess.com/game/live/140808921310"
       },
       "record": {
-        "win": 1455,
+        "win": 1456,
         "loss": 1639,
         "draw": 94
       }
@@ -596,8 +596,8 @@
         1452
       ],
       [
-        1797050537,
-        1500
+        1797052427,
+        1508
       ]
     ],
     "daily": []
