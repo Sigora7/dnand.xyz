@@ -26,7 +26,8 @@ jobs:
 
       - name: Commit refreshed snapshot
         run: |
-          if git diff --quiet -- content/chess.md content/attachments/chess-progression.svg content/data/chess.json; then
+          if git diff --quiet -- content/attachments/chess-progression.svg content/data/chess.json; then
+            git checkout -- content/chess.md
             echo "Chess snapshot is unchanged."
             exit 0
           fi
