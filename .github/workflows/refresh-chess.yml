@@ -1,0 +1,37 @@
+name: Refresh Chess
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-chess
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch Chess.com ratings
+        run: python3 scripts/fetch_chess.py
+
+      - name: Commit refreshed snapshot
+        run: |
+          if git diff --quiet -- content/chess.md content/attachments/chess-progression.svg content/data/chess.json; then
+            echo "Chess snapshot is unchanged."
+            exit 0
+          fi
+          git config user.name "David Nnanna"
+          git config user.email "dnnanna9@gmail.com"
+          git add content/chess.md content/attachments/chess-progression.svg content/data/chess.json
+          git commit -m "Refresh Chess.com ratings"
+          git push
