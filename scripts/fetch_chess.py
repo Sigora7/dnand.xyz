@@ -122,7 +122,7 @@ def rating_block(stats: dict) -> str:
     lines = ['<div class="chess-dashboard">']
     last_seen = stats.get("last_online")
     lines.append(
-        f'<p class="chess-status">Chess.com · {DISPLAY_USERNAME}'
+        f'<p class="chess-status">Chess.com · <a href="https://www.chess.com/member/{USERNAME}" target="_blank" rel="noreferrer">{DISPLAY_USERNAME}</a>'
         f' · updated {dt.datetime.now(dt.UTC).strftime("%Y-%m-%d %H:%M UTC")}</p>'
     )
     lines.append('<div class="chess-ratings">')

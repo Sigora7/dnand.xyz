@@ -9,7 +9,7 @@ tags: [chess, log]
 
 <!-- chess:start -->
 <div class="chess-dashboard">
-<p class="chess-status">Chess.com · *********** · updated 2026-12-12 05:19 UTC</p>
+<p class="chess-status">Chess.com · <a href="https://www.chess.com/member/SigoraSeven" target="_blank" rel="noreferrer">***********</a> · updated 2026-12-12 05:26 UTC</p>
 <div class="chess-ratings">
 <div class="chess-rating"><span>Rapid</span><b>1608</b><small>best 1677 · 88W 49L 9D</small></div>
 <div class="chess-rating"><span>Blitz</span><b>1583</b><small>best 1639 · 234W 194L 22D</small></div>

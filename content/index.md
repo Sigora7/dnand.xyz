@@ -64,7 +64,6 @@ date: 2026-12-07
 <ul class="rail-list rail-links">
 <li><a href="mailto:hello@dnand.xyz">Email</a></li>
 <li><a href="https://www.linkedin.com/in/dnnand/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-<li><a href="./index.xml">RSS</a></li>
 </ul>
 </section>
 </aside>

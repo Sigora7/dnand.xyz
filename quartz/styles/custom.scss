@@ -6,6 +6,26 @@
 html {
   font-size: 18px;
   scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#quartz-body::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar,
+.center::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body,
+#quartz-body,
+.sidebar,
+.center {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 body {
