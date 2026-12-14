@@ -20,19 +20,19 @@
     },
     "chess_bullet": {
       "last": {
-        "rating": 1538,
-        "date": 1797105849,
-        "rd": 25
+        "rating": 1485,
+        "date": 1797262997,
+        "rd": 22
       },
       "best": {
-        "rating": 1541,
-        "date": 1753128578,
-        "game": "https://www.chess.com/game/live/140808921310"
+        "rating": 1557,
+        "date": 1797218821,
+        "game": "https://www.chess.com/game/live/189580829330"
       },
       "record": {
-        "win": 1460,
-        "loss": 1640,
-        "draw": 94
+        "win": 1487,
+        "loss": 1680,
+        "draw": 96
       }
     },
     "chess_blitz": {
@@ -598,6 +598,10 @@
       [
         1797105849,
         1538
+      ],
+      [
+        1797262997,
+        1485
       ]
     ],
     "daily": []
