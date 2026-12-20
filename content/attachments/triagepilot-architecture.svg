@@ -1,18 +1,18 @@
 ﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" role="img" aria-label="TriagePilot architecture: FastAPI and HTMX queue, PII redaction, TF-IDF classifiers, KB retrieval, draft reply and human approval.">
   <defs>
     <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0L10 5L0 10z" fill="#2f5d57"/>
+      <path d="M0 0L10 5L0 10z" fill="#284c98"/>
     </marker>
     <style>
-      .box { fill: #eff1ec; stroke: #d9ded6; stroke-width: 1.2; }
-      .box-accent { fill: #e6ece7; stroke: #2f5d57; stroke-width: 1.4; }
-      .label { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 1.1px; fill: #1f2a24; text-transform: uppercase; }
-      .sub { font-family: "Newsreader", Georgia, serif; font-size: 13px; fill: #6b766d; }
-      .arrow { stroke: #2f5d57; stroke-width: 1.4; fill: none; marker-end: url(#arrow2); }
-      .rule { stroke: #d9ded6; stroke-width: 1; }
+      .box { fill: #f4f1ea; stroke: #ded8cc; stroke-width: 1.2; }
+      .box-accent { fill: #ebe5db; stroke: #284c98; stroke-width: 1.4; }
+      .label { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: 1.1px; fill: #22201d; text-transform: uppercase; }
+      .sub { font-family: "Newsreader", Georgia, serif; font-size: 13px; fill: #77716a; }
+      .arrow { stroke: #284c98; stroke-width: 1.4; fill: none; marker-end: url(#arrow2); }
+      .rule { stroke: #ded8cc; stroke-width: 1; }
     </style>
   </defs>
-  <rect width="1000" height="290" fill="#eff1ec"/>
+  <rect width="1000" height="290" fill="#f4f1ea"/>
   <text class="sub" x="20" y="34">TriagePilot â€” local-first support copilot</text>
 
   <g>
@@ -60,4 +60,5 @@
   <path class="rule" d="M20 276H980"/>
   <text class="label" x="20" y="286">FIG. 01 â€” REDACT FIRST, CITE THE RUNBOOK, THEN LET A HUMAN APPROVE.</text>
 </svg>
+
 

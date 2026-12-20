@@ -1,18 +1,18 @@
 ﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" role="img" aria-label="RedThread architecture: scope file, validator, authorized lab fixture, normalizer, report and audit log.">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0L10 5L0 10z" fill="#2f5d57"/>
+      <path d="M0 0L10 5L0 10z" fill="#284c98"/>
     </marker>
     <style>
-      .box { fill: #eff1ec; stroke: #d9ded6; stroke-width: 1.2; }
-      .box-accent { fill: #e6ece7; stroke: #2f5d57; stroke-width: 1.4; }
-      .label { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 1.2px; fill: #1f2a24; text-transform: uppercase; }
-      .sub { font-family: "Newsreader", Georgia, serif; font-size: 14px; fill: #6b766d; }
-      .arrow { stroke: #2f5d57; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
-      .rule { stroke: #d9ded6; stroke-width: 1; }
+      .box { fill: #f4f1ea; stroke: #ded8cc; stroke-width: 1.2; }
+      .box-accent { fill: #ebe5db; stroke: #284c98; stroke-width: 1.4; }
+      .label { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 1.2px; fill: #22201d; text-transform: uppercase; }
+      .sub { font-family: "Newsreader", Georgia, serif; font-size: 14px; fill: #77716a; }
+      .arrow { stroke: #284c98; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+      .rule { stroke: #ded8cc; stroke-width: 1; }
     </style>
   </defs>
-  <rect width="1000" height="260" fill="#eff1ec"/>
+  <rect width="1000" height="260" fill="#f4f1ea"/>
   <g>
     <rect class="box" x="20" y="92" width="140" height="66" rx="2"/>
     <text class="label" x="34" y="118">SCOPE</text>
@@ -57,4 +57,5 @@
   <text class="label" x="20" y="244">FIG. 01 â€” EVERY RUN PASSES THE SAME GATE: SCOPE, THEN EVIDENCE, THEN REPORT.</text>
   <text class="sub" x="20" y="34">RedThread â€” authorized lab reporting pipeline</text>
 </svg>
+
 

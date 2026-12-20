@@ -7,8 +7,8 @@
  */
 
 .vortex-bg {
-  --vortex-bg-base: #060b17;
-  --vortex-bg-scrim: #03050b;
+  --vortex-bg-base: #0a0f1c;
+  --vortex-bg-scrim: #050812;
   --vortex-field-wash: 0.42;
   --vortex-scrim-strength: 0.54;
   position: fixed;
@@ -21,7 +21,7 @@
   background-image:
     radial-gradient(ellipse 30% 42% at 25% 54%, rgb(255 107 26 / 0.2), transparent 72%),
     radial-gradient(ellipse 30% 42% at 67% 37%, rgb(60 110 224 / 0.17), transparent 72%),
-    linear-gradient(155deg, rgb(164 220 130 / 0.08), transparent 56%);
+    linear-gradient(155deg, rgb(143 183 255 / 0.08), transparent 56%);
 }
 
 .vortex-bg__canvas {
@@ -108,7 +108,7 @@
   background-image:
     radial-gradient(ellipse 28% 42% at 25% 55%, rgb(255 107 26 / 0.4), transparent 72%),
     radial-gradient(ellipse 32% 42% at 67% 37%, rgb(60 110 224 / 0.34), transparent 72%),
-    radial-gradient(ellipse 38% 48% at 48% 46%, rgb(114 195 94 / 0.26), transparent 74%),
+    radial-gradient(ellipse 38% 48% at 48% 46%, rgb(128 201 255 / 0.24), transparent 74%),
     repeating-conic-gradient(from 24deg at 65% 38%, rgb(248 233 182 / 0.09) 0deg 7deg, transparent 7deg 21deg);
 }
 
@@ -143,8 +143,8 @@ html[saved-theme="light"] .vortex-bg {
 }
 
 html[saved-theme="dark"] .vortex-bg {
-  --vortex-bg-base: #060b17;
-  --vortex-bg-scrim: #03050b;
+    --vortex-bg-base: #0a0f1c;
+    --vortex-bg-scrim: #050812;
   --vortex-field-wash: 0.42;
   --vortex-scrim-strength: 0.54;
 }

@@ -23,7 +23,7 @@ CHESS_MD = ROOT / "content" / "chess.md"
 SVG_OUT = ROOT / "content" / "attachments" / "chess-progression.svg"
 JSON_OUT = ROOT / "content" / "data" / "chess.json"
 CONTROLS = ("rapid", "blitz", "bullet", "daily")
-COLORS = {"rapid": "#2f5d57", "blitz": "#8a5b40", "bullet": "#6b766d", "daily": "#9a8f7a"}
+COLORS = {"rapid": "#284c98", "blitz": "#c2571f", "bullet": "#77716a", "daily": "#a89f92"}
 
 
 def get_json(url: str) -> dict:

@@ -4,10 +4,7 @@ description: David Nnanna, a computer science graduate in Raleigh, North Carolin
 date: 2026-12-07
 ---
 
-<link rel="stylesheet" href="/static/vortex-background.css">
-
 <div class="garden-page">
-<div class="vortex-bg" data-vortex-bg data-vortex-theme="auto" data-vortex-quality="auto" data-vortex-speed="0.75" data-vortex-intensity="0.9" aria-hidden="true"></div>
 
 <div class="garden-shell">
 <aside class="garden-rail garden-left" aria-label="Neighbourhood">
@@ -71,6 +68,3 @@ date: 2026-12-07
 </aside>
 </div>
 </div>
-
-<script src="/static/vortex-background.js" defer></script>
-<script type="module" src="/static/home-presence.js"></script>

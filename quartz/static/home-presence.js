@@ -1,10 +1,8 @@
 // Ephemeral homepage presence: a name, a colour, an arrival time, and cursors.
 // The liveliness is real; the names are intentionally assigned, not identities.
 (() => {
-  const strip = document.querySelector("[data-presence-strip]");
-  const list = document.querySelector("[data-visitor-list]");
-  const count = document.querySelector("[data-people-count]");
-  if (!strip || !list) return;
+  if (window.__dnandPresenceLoaded) return;
+  window.__dnandPresenceLoaded = true;
 
   const ADJECTIVES = [
     "quiet",
@@ -34,12 +32,23 @@
     "basis",
     "embedding",
   ];
-  const COLORS = ["#2f5d57", "#8a5b40", "#8d6e3f", "#68738a", "#7b5a70", "#6f7d61"];
+  const COLORS = ["#284c98", "#c2571f", "#b07a2f", "#5f6f8c", "#7b5a70", "#8a5b40"];
   const clock = new Intl.DateTimeFormat("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
   });
+
+  let started = false;
+  let client = null;
+
+  function nodes() {
+    return {
+      strip: document.querySelector("[data-presence-strip]"),
+      list: document.querySelector("[data-visitor-list]"),
+      count: document.querySelector("[data-people-count]"),
+    };
+  }
 
   function hash(text) {
     let value = 2166136261;
@@ -69,6 +78,8 @@
   }
 
   function render(everyone) {
+    const { strip, list, count } = nodes();
+    if (!strip || !list) return;
     const people = sortedPeople(everyone);
     if (count) count.textContent = people.length === 1 ? "1 here" : `${people.length} here`;
     strip.dataset.state = "live";
@@ -117,24 +128,38 @@
   }
 
   function quiet(message = "The field is quiet.") {
+    const { strip, list, count } = nodes();
     if (count) count.textContent = "offline";
-    strip.dataset.state = "offline";
-    strip.replaceChildren();
-    const item = document.createElement("li");
-    item.className = "presence-empty";
-    item.textContent = message;
-    strip.appendChild(item);
-    list.replaceChildren();
-    const row = document.createElement("li");
-    row.className = "visitor-empty";
-    row.textContent = message;
-    list.appendChild(row);
+    if (strip) {
+      strip.dataset.state = "offline";
+      strip.replaceChildren();
+      const item = document.createElement("li");
+      item.className = "presence-empty";
+      item.textContent = message;
+      strip.appendChild(item);
+    }
+    if (list) {
+      list.replaceChildren();
+      const row = document.createElement("li");
+      row.className = "visitor-empty";
+      row.textContent = message;
+      list.appendChild(row);
+    }
+  }
+
+  function refresh() {
+    if (started && client) render(client.people.everyone);
   }
 
   async function start() {
+    if (started) return;
+    const { strip } = nodes();
+    if (!strip) return;
+    started = true;
     const guard = setTimeout(() => quiet("No other nodes are visible right now."), 20000);
     try {
-      const { playhtml } = await import("https://cdn.jsdelivr.net/npm/playhtml@2.17.0/+esm");
+      const module = await import("https://cdn.jsdelivr.net/npm/playhtml@2.17.0/+esm");
+      const playhtml = module.playhtml;
       await playhtml.init({
         room: "dnand-garden-front-page",
         cursors: {
@@ -142,6 +167,7 @@
           room: "dnand-garden-front-page",
         },
       });
+      client = playhtml;
       const me = playhtml.people.me;
       if (!me.name) {
         const found = identity(me.pid);
@@ -159,5 +185,16 @@
     }
   }
 
-  void start();
+  document.addEventListener("nav", () => {
+    window.setTimeout(() => {
+      if (started) refresh();
+      else void start();
+    }, 0);
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => void start(), { once: true });
+  } else {
+    void start();
+  }
 })();

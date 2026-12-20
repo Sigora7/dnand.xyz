@@ -1,13 +1,13 @@
 ﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" role="img" aria-label="Abstract line drawing of connected network routes crossing a contour map.">
   <defs>
     <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#2f5d57" stop-opacity="0"/>
-      <stop offset=".18" stop-color="#2f5d57" stop-opacity=".6"/>
-      <stop offset=".82" stop-color="#2f5d57" stop-opacity=".6"/>
-      <stop offset="1" stop-color="#2f5d57" stop-opacity="0"/>
+      <stop offset="0" stop-color="#284c98" stop-opacity="0"/>
+      <stop offset=".18" stop-color="#284c98" stop-opacity=".6"/>
+      <stop offset=".82" stop-color="#284c98" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#284c98" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <g fill="none" stroke="#d9ded6" stroke-width="1">
+  <g fill="none" stroke="#ded8cc" stroke-width="1">
     <path d="M0 52C120 20 180 84 300 72S470 14 590 34s190 86 410 44"/>
     <path d="M0 96C130 62 190 126 310 112S480 54 600 74s190 86 400 44"/>
     <path d="M0 140C140 106 200 170 320 156S490 98 610 118s180 86 390 44"/>
@@ -17,9 +17,9 @@
   <g fill="none" stroke="url(#fade)" stroke-width="2.2" stroke-linecap="round">
     <path d="M18 206C160 150 230 228 356 160S548 48 668 92s196 104 318 26"/>
     <path d="M18 186C150 232 246 120 370 158S536 222 664 168s190-96 318-58" stroke="#c08a3e" opacity=".55"/>
-    <path d="M18 224C188 176 204 62 372 84s212 152 358 118 178-106 258-86" stroke="#2f5d57" opacity=".7"/>
+    <path d="M18 224C188 176 204 62 372 84s212 152 358 118 178-106 258-86" stroke="#284c98" opacity=".7"/>
   </g>
-  <g fill="#eff1ec" stroke="#2f5d57" stroke-width="2">
+  <g fill="#f4f1ea" stroke="#284c98" stroke-width="2">
     <circle cx="228" cy="135" r="5"/>
     <circle cx="372" cy="84" r="5"/>
     <circle cx="536" cy="222" r="5"/>
@@ -34,4 +34,5 @@
     <text x="838" y="186">rtt 14 ms</text>
   </g>
 </svg>
+
 

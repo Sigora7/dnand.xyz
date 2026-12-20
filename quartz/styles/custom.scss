@@ -2182,6 +2182,11 @@ body[data-slug="index"] article {
   background: transparent;
 }
 
+body:not([data-slug="index"]) .vortex-bg {
+  --vortex-field-wash: 0.46;
+  --vortex-scrim-strength: 0.62;
+}
+
 .garden-shell {
   position: relative;
   z-index: 1;
@@ -2551,6 +2556,11 @@ body[data-slug="index"] .visitor-list li {
   letter-spacing: 0.02em !important;
   text-overflow: clip !important;
   white-space: nowrap !important;
+}
+
+body:not([data-slug="index"]) .playhtml-cursor-other,
+body:not([data-slug="index"]) .playhtml-cursor-name {
+  display: none !important;
 }
 
 @media (max-width: 1120px) {

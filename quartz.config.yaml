@@ -2,7 +2,7 @@
 configuration:
   pageTitle: dnand
   pageTitleSuffix: ""
-  enableSPA: false
+  enableSPA: true
   enablePopovers: true
   prefetch: viewport
   analytics: null
@@ -31,25 +31,25 @@ configuration:
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#eff1ec"
-        lightgray: "#d9ded6"
-        gray: "#6b766d"
-        darkgray: "#344039"
-        dark: "#1f2a24"
-        secondary: "#2f5d57"
-        tertiary: "#8a5b40"
-        highlight: "rgba(47, 93, 87, 0.09)"
-        textHighlight: "#c2a35f55"
+        light: "#f4f1ea"
+        lightgray: "#ded8cc"
+        gray: "#77716a"
+        darkgray: "#403b36"
+        dark: "#22201d"
+        secondary: "#284c98"
+        tertiary: "#c2571f"
+        highlight: "rgba(40, 76, 152, 0.09)"
+        textHighlight: "#c68a2c55"
       darkMode:
-        light: "#111714"
-        lightgray: "#2a332d"
-        gray: "#8e9a91"
-        darkgray: "#d7ded7"
-        dark: "#edf1ea"
-        secondary: "#9cc5ae"
-        tertiary: "#d6a486"
-        highlight: "rgba(156, 197, 174, 0.12)"
-        textHighlight: "#d6a48655"
+        light: "#0e1320"
+        lightgray: "#252d3c"
+        gray: "#8c95a8"
+        darkgray: "#d8deea"
+        dark: "#eef2fa"
+        secondary: "#8cb4ff"
+        tertiary: "#ff9a62"
+        highlight: "rgba(140, 180, 255, 0.12)"
+        textHighlight: "#ff9a6255"
   links:
     markdownLinkResolution: shortest
   contentIndex:

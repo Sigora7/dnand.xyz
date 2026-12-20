@@ -460,6 +460,18 @@ export function renderPage(
       <Head {...componentData} />
       <body data-slug={slug} data-basepath={basePath}>
         {frame.css && <style dangerouslySetInnerHTML={{ __html: frame.css }} />}
+        <link rel="stylesheet" href="/static/vortex-background.css" />
+        <div
+          class="vortex-bg vortex-bg--ready"
+          data-vortex-bg
+          data-vortex-theme="auto"
+          data-vortex-quality="auto"
+          data-vortex-speed="0.75"
+          data-vortex-intensity="0.9"
+          aria-hidden="true"
+        >
+          <canvas class="vortex-bg__canvas" aria-hidden="true" />
+        </div>
         <div id="quartz-root" class="page" data-frame={frame.name}>
           <Body {...componentData}>
             {[
@@ -478,6 +490,8 @@ export function renderPage(
             ]}
           </Body>
         </div>
+        <script src="/static/vortex-background.js" defer />
+        <script type="module" src="/static/home-presence.js" />
       </body>
       {pageResources.js
         .filter((resource) => resource.loadTime === "afterDOMReady")
