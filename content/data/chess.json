@@ -3,9 +3,9 @@
   "stats": {
     "chess_rapid": {
       "last": {
-        "rating": 1608,
-        "date": 1785801227,
-        "rd": 65
+        "rating": 1630,
+        "date": 1797739021,
+        "rd": 90
       },
       "best": {
         "rating": 1677,
@@ -13,15 +13,15 @@
         "game": "https://www.chess.com/game/live/171223437444"
       },
       "record": {
-        "win": 88,
+        "win": 89,
         "loss": 49,
         "draw": 9
       }
     },
     "chess_bullet": {
       "last": {
-        "rating": 1522,
-        "date": 1797715350,
+        "rating": 1540,
+        "date": 1797747766,
         "rd": 21
       },
       "best": {
@@ -30,16 +30,16 @@
         "game": "https://www.chess.com/game/live/189580829330"
       },
       "record": {
-        "win": 1533,
-        "loss": 1727,
+        "win": 1546,
+        "loss": 1739,
         "draw": 96
       }
     },
     "chess_blitz": {
       "last": {
-        "rating": 1583,
-        "date": 1786478965,
-        "rd": 42
+        "rating": 1584,
+        "date": 1797737465,
+        "rd": 66
       },
       "best": {
         "rating": 1639,
@@ -47,8 +47,8 @@
         "game": "https://www.chess.com/game/live/171310567856"
       },
       "record": {
-        "win": 234,
-        "loss": 194,
+        "win": 238,
+        "loss": 198,
         "draw": 22
       }
     },
@@ -114,6 +114,10 @@
       [
         1785801227,
         1608
+      ],
+      [
+        1797739021,
+        1630
       ]
     ],
     "blitz": [
@@ -196,6 +200,10 @@
       [
         1786478965,
         1583
+      ],
+      [
+        1797737465,
+        1584
       ]
     ],
     "bullet": [
@@ -618,6 +626,10 @@
       [
         1797715350,
         1522
+      ],
+      [
+        1797747766,
+        1540
       ]
     ],
     "daily": []
