@@ -453,14 +453,24 @@ export function renderPage(
 
   const lang = componentData.fileData.frontmatter?.lang ?? cfg.locale?.split("-")[0] ?? "en"
   const direction = i18n(cfg.locale).direction ?? "ltr"
+  // Bump this when the global background or presence scripts change. Static
+  // files are served with a four-hour cache, so a versioned URL makes sure a
+  // previous deployment's colours are not painted before the new script runs.
+  const siteAssetVersion = "cobalt-2"
   // Under --serve the dev server serves the site below --baseDir (not baseUrl's path)
   const basePath = siteBasePath(componentData.ctx.argv, cfg.baseUrl)
   const doc = (
     <html lang={lang} dir={direction}>
       <Head {...componentData} />
       <body data-slug={slug} data-basepath={basePath}>
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              "html,body{background-color:#f4f1ea}.garden-page{background:transparent!important}",
+          }}
+        />
         {frame.css && <style dangerouslySetInnerHTML={{ __html: frame.css }} />}
-        <link rel="stylesheet" href="/static/vortex-background.css" />
+        <link rel="stylesheet" href={`/static/vortex-background.${siteAssetVersion}.css`} />
         <div
           class="vortex-bg vortex-bg--ready"
           data-vortex-bg
@@ -490,8 +500,8 @@ export function renderPage(
             ]}
           </Body>
         </div>
-        <script src="/static/vortex-background.js" defer />
-        <script type="module" src="/static/home-presence.js" />
+        <script src={`/static/vortex-background.${siteAssetVersion}.js`} defer />
+        <script type="module" src={`/static/home-presence.${siteAssetVersion}.js`} />
       </body>
       {pageResources.js
         .filter((resource) => resource.loadTime === "afterDOMReady")
