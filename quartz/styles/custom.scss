@@ -2178,15 +2178,8 @@ body[data-slug="index"] article {
   background: var(--light);
 }
 
-#tensor-network {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 1;
-  mask-image: radial-gradient(ellipse at 50% 42%, transparent 12%, rgba(0, 0, 0, 0.55) 40%, #000 84%);
+.vortex-bg-page .garden-page {
+  background: transparent;
 }
 
 .garden-shell {
@@ -2625,13 +2618,10 @@ body[data-slug="index"] .visitor-list li {
     line-height: 1.7;
   }
 
-  #tensor-network {
-    opacity: 0.55;
-  }
 }
 
 @media print {
-  #tensor-network,
+  .vortex-bg,
   .garden-rail,
   .garden-topbar {
     display: none;

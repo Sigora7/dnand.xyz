@@ -1,0 +1,211 @@
+/*
+ * Vortex Background — presentation layer.
+ *
+ * Rules for the WebGL vortex field. The renderer adds the `vortex-bg-page`
+ * class to <html>, creates the canvas if it is missing, and updates
+ * --vortex-bg-base / --vortex-bg-scrim when the palette changes.
+ */
+
+.vortex-bg {
+  --vortex-bg-base: #060b17;
+  --vortex-bg-scrim: #03050b;
+  --vortex-field-wash: 0.42;
+  --vortex-scrim-strength: 0.54;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background-color: var(--vortex-bg-base);
+  background-image:
+    radial-gradient(ellipse 30% 42% at 25% 54%, rgb(255 107 26 / 0.2), transparent 72%),
+    radial-gradient(ellipse 30% 42% at 67% 37%, rgb(60 110 224 / 0.17), transparent 72%),
+    linear-gradient(155deg, rgb(164 220 130 / 0.08), transparent 56%);
+}
+
+.vortex-bg__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.35s ease;
+}
+
+.vortex-bg--ready .vortex-bg__canvas {
+  opacity: 1;
+}
+
+/* Layered wash:
+     1  WebGL field
+     2  ::before  — a full-screen wash that calms the fibres
+     3  ::after   — a masked wash for the reading column and sidebars
+   Changing palette only changes the sheet colours, so transitions stay smooth. */
+.vortex-bg::before,
+.vortex-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--vortex-bg-scrim);
+  transition: background-color 0.62s ease, opacity 0.62s ease;
+}
+
+.vortex-bg::before {
+  z-index: 2;
+  opacity: var(--vortex-field-wash);
+}
+
+.vortex-bg::after {
+  z-index: 4;
+  opacity: var(--vortex-scrim-strength);
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse 62% 66% at 50% 46%,
+      #000 0%,
+      rgb(0 0 0 / 0.94) 30%,
+      rgb(0 0 0 / 0.66) 57%,
+      transparent 80%
+    ),
+    linear-gradient(
+      to right,
+      #000 0%,
+      #000 12%,
+      rgb(0 0 0 / 0.8) 22%,
+      transparent 34%,
+      transparent 66%,
+      rgb(0 0 0 / 0.8) 78%,
+      #000 88%,
+      #000 100%
+    );
+  mask-image:
+    radial-gradient(
+      ellipse 62% 66% at 50% 46%,
+      #000 0%,
+      rgb(0 0 0 / 0.94) 30%,
+      rgb(0 0 0 / 0.66) 57%,
+      transparent 80%
+    ),
+    linear-gradient(
+      to right,
+      #000 0%,
+      #000 12%,
+      rgb(0 0 0 / 0.8) 22%,
+      transparent 34%,
+      transparent 66%,
+      rgb(0 0 0 / 0.8) 78%,
+      #000 88%,
+      #000 100%
+    );
+}
+
+/* No WebGL: keep an ember-and-cobalt dream wash instead of an empty page. */
+.vortex-bg--fallback {
+  background-color: var(--vortex-bg-base);
+  background-image:
+    radial-gradient(ellipse 28% 42% at 25% 55%, rgb(255 107 26 / 0.4), transparent 72%),
+    radial-gradient(ellipse 32% 42% at 67% 37%, rgb(60 110 224 / 0.34), transparent 72%),
+    radial-gradient(ellipse 38% 48% at 48% 46%, rgb(114 195 94 / 0.26), transparent 74%),
+    repeating-conic-gradient(from 24deg at 65% 38%, rgb(248 233 182 / 0.09) 0deg 7deg, transparent 7deg 21deg);
+}
+
+.vortex-bg--fallback .vortex-bg__canvas {
+  display: none;
+}
+
+/* Quartz / generic page integration ---------------------------------------- */
+
+html.vortex-bg-page {
+  background-color: var(--vortex-bg-base);
+}
+
+html.vortex-bg-page body {
+  background-color: transparent !important;
+}
+
+@media (prefers-color-scheme: light) {
+  .vortex-bg {
+    --vortex-bg-base: #f2e7cf;
+    --vortex-bg-scrim: #f8f1e1;
+    --vortex-field-wash: 0.34;
+    --vortex-scrim-strength: 0.46;
+  }
+}
+
+html[saved-theme="light"] .vortex-bg {
+  --vortex-bg-base: #f2e7cf;
+  --vortex-bg-scrim: #f8f1e1;
+  --vortex-field-wash: 0.34;
+  --vortex-scrim-strength: 0.46;
+}
+
+html[saved-theme="dark"] .vortex-bg {
+  --vortex-bg-base: #060b17;
+  --vortex-bg-scrim: #03050b;
+  --vortex-field-wash: 0.42;
+  --vortex-scrim-strength: 0.54;
+}
+
+/* On phones a single content column fills most of the viewport. Use a taller,
+   wider wash so body copy remains comfortable. */
+@media (max-width: 800px) {
+  .vortex-bg::after {
+    -webkit-mask-image: radial-gradient(
+      ellipse 96% 70% at 50% 48%,
+      #000 0%,
+      rgb(0 0 0 / 0.92) 46%,
+      rgb(0 0 0 / 0.55) 72%,
+      transparent 94%
+    );
+    mask-image: radial-gradient(
+      ellipse 96% 70% at 50% 48%,
+      #000 0%,
+      rgb(0 0 0 / 0.92) 46%,
+      rgb(0 0 0 / 0.55) 72%,
+      transparent 94%
+    );
+  }
+}
+
+/* Without mask support the reading-layer wash would become an opaque sheet.
+   Drop that layer and keep the full-screen field wash. */
+@supports not (
+  (mask-image: linear-gradient(#000, #000)) or (-webkit-mask-image: linear-gradient(#000, #000))
+) {
+  .vortex-bg::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vortex-bg__canvas,
+  .vortex-bg::before,
+  .vortex-bg::after {
+    transition: none;
+  }
+
+  .vortex-bg__canvas {
+    opacity: 1;
+  }
+}
+
+@media print {
+  .vortex-bg {
+    display: none;
+  }
+
+  html.vortex-bg-page body {
+    background-color: white !important;
+  }
+}
+
+/*
+ * Optional tuning:
+ *   .vortex-bg { --vortex-field-wash: 0.36; --vortex-scrim-strength: 0.46; }
+ * --vortex-field-wash calms the fibres under everything;
+ * --vortex-scrim-strength controls the reading wash above the field.
+ * Lower values expose more of the vortex colours; higher values calm the page.
+ */

@@ -4,8 +4,10 @@ description: David Nnanna, a computer science graduate in Raleigh, North Carolin
 date: 2026-12-07
 ---
 
+<link rel="stylesheet" href="/static/vortex-background.css">
+
 <div class="garden-page">
-<canvas id="tensor-network" aria-hidden="true"></canvas>
+<div class="vortex-bg" data-vortex-bg data-vortex-theme="auto" data-vortex-quality="auto" data-vortex-speed="0.75" data-vortex-intensity="0.9" aria-hidden="true"></div>
 
 <div class="garden-shell">
 <aside class="garden-rail garden-left" aria-label="Neighbourhood">
@@ -15,7 +17,7 @@ date: 2026-12-07
 </ul>
 <div class="rail-stamp" aria-hidden="true">
 <svg viewBox="0 0 120 80" width="100%" height="80"><g fill="none" stroke="currentColor" stroke-width="0.8"><circle cx="22" cy="40" r="3"/><circle cx="46" cy="24" r="3"/><circle cx="52" cy="58" r="3"/><circle cx="80" cy="34" r="3"/><circle cx="96" cy="54" r="3"/><path d="M25 39 43 26M48 27 51 55M55 56 78 36M82 35 94 52"/></g></svg>
-<span>an open tensor field</span>
+<span>an open flow field</span>
 </div>
 </aside>
 
@@ -70,5 +72,5 @@ date: 2026-12-07
 </div>
 </div>
 
-<script type="module" src="/static/tensor-network.js"></script>
+<script src="/static/vortex-background.js" defer></script>
 <script type="module" src="/static/home-presence.js"></script>
