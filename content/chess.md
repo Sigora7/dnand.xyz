@@ -9,11 +9,11 @@ tags: [chess, log]
 
 <!-- chess:start -->
 <div class="chess-dashboard">
-<p class="chess-status">Chess.com · <a href="https://www.chess.com/member/SigoraSeven" target="_blank" rel="noreferrer">***********</a> · updated 2026-12-20 06:26 UTC</p>
+<p class="chess-status">Chess.com · <a href="https://www.chess.com/member/SigoraSeven" target="_blank" rel="noreferrer">***********</a> · updated 2026-12-20 13:25 UTC</p>
 <div class="chess-ratings">
 <div class="chess-rating"><span>Rapid</span><b>1630</b><small>best 1677 · 89W 49L 9D</small></div>
 <div class="chess-rating"><span>Blitz</span><b>1584</b><small>best 1639 · 238W 198L 22D</small></div>
-<div class="chess-rating"><span>Bullet</span><b>1540</b><small>best 1557 · 1546W 1739L 96D</small></div>
+<div class="chess-rating"><span>Bullet</span><b>1520</b><small>best 1557 · 1546W 1742L 96D</small></div>
 <div class="chess-rating"><span>Daily</span><b>—</b><small></small></div>
 </div>
 <p class="chess-extra">tactics peak 2134 · puzzle rush 27/30</p>
