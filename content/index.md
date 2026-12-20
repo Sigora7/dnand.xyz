@@ -25,7 +25,7 @@ date: 2026-12-07
 </ul>
 </div>
 
-<article class="garden-article">
+<article class="garden-article glass-panel">
 <p class="eyebrow">Raleigh, North Carolina</p>
 
 
