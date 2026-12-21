@@ -3043,11 +3043,33 @@ body:not([data-slug="index"]) .playhtml-cursor-name {
   position: relative;
   width: 100%;
   height: 17rem;
-  margin-top: 0.35rem;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--gray) 20%, transparent);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--light) 16%, transparent);
+  margin-top: 0.2rem;
+  overflow: visible;
+}
+
+.garden-graph::before,
+.garden-graph::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border: 0 solid color-mix(in srgb, var(--darkgray) 52%, transparent);
+  pointer-events: none;
+}
+
+.garden-graph::before {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.garden-graph::after {
+  right: 0;
+  bottom: 0;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
 }
 
 .garden-graph canvas {
@@ -3076,10 +3098,6 @@ body:not([data-slug="index"]) .playhtml-cursor-name {
 
 .garden-graph-tip.is-visible {
   opacity: 1;
-}
-
-.garden-graph-mobile {
-  display: none;
 }
 
 .garden-box-bar {
@@ -3205,15 +3223,17 @@ html[saved-theme="dark"] .garden-theme-toggle .garden-icon-moon {
 }
 
 .garden-banner {
+  display: flex;
+  justify-content: center;
   margin: 0.15rem 0 1.15rem;
   padding: 0 0.1rem;
 }
 
 .garden-banner img {
   display: block;
-  width: 100%;
+  width: 78%;
+  max-width: 500px;
   height: auto;
-  max-height: 118px;
   object-fit: contain;
   object-position: center;
 }
@@ -3380,17 +3400,12 @@ html[saved-theme="dark"] .garden-theme-toggle .garden-icon-moon {
     width: 100%;
   }
 
-  .garden-desktop-brand,
-  .garden-left .garden-graph {
+  .garden-desktop-brand {
     display: none;
   }
 
-  .garden-graph-mobile {
-    display: block;
-    width: 100%;
-    height: 10.5rem;
-    margin: 0.15rem 0 1.05rem;
-    background: color-mix(in srgb, var(--light) 17%, transparent);
+  .garden-left .garden-graph {
+    display: none;
   }
 
   .garden-box-bar {

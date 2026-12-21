@@ -183,7 +183,7 @@
     const colors = palette();
     const cx = width / 2;
     const cy = height / 2;
-    const radius = Math.min(width, height) * 0.39;
+    const radius = Math.min(width, height) * 0.44;
     const point = (node) => [cx + node.x * radius, cy + node.y * radius];
     state.points = new Map();
 
@@ -221,7 +221,7 @@
   }
 
   function attach(host) {
-    if (!host || states.has(host)) return;
+    if (!host || states.has(host) || host.getClientRects().length === 0) return;
     let canvas = host.querySelector("canvas");
     if (!canvas) {
       canvas = document.createElement("canvas");

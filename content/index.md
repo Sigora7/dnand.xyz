@@ -36,12 +36,7 @@ date: 2026-12-07
 </div>
 
 <div class="garden-banner">
-<img src="/static/tensor-field-banner.png" alt="Tensor field visualization: six geometric forms in red, green, and blue." width="1324" height="198" decoding="async"/>
-</div>
-
-<div class="garden-graph garden-graph-mobile" data-garden-graph role="img" aria-label="Node neighbourhood of David's Tensor Garden">
-<canvas aria-hidden="true"></canvas>
-<div class="garden-graph-tip" data-garden-graph-tip></div>
+<img src="/static/tensor-field-banner-gray.png" alt="Tensor field visualization: six geometric forms in warm gray." width="1324" height="198" decoding="async"/>
 </div>
 
 <p><strong>Hello, my name is David.</strong> I’m a computer science graduate. I’m passionate about technology and how it is transforming not only the architecture of the world, but the infrastructure of our lives: we are becoming more efficient, leaner units of work.</p>
