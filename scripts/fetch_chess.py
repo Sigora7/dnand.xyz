@@ -5,6 +5,8 @@ Run from the site repository root:
     python scripts/fetch_chess.py
 
 Uses only public Chess.com API data. No credentials, no private account access.
+Transient API failures are retried with backoff; a persistent outage keeps
+the previous published snapshot instead of replacing it with an empty chart.
 """
 
 from __future__ import annotations
