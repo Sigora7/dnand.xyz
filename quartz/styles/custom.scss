@@ -458,6 +458,17 @@ article {
   text-wrap: pretty;
 }
 
+/* Ewan-style reading rhythm: a justified editorial column with automatic
+   hyphenation, while short labels and interactive elements stay untouched. */
+article .markdown-rendered > p,
+article .markdown-rendered > .el-p > p,
+.garden-article > p:not(.eyebrow):not(.signoff) {
+  text-align: justify;
+  text-align-last: start;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
 .markdown-rendered h1,
 .markdown-rendered h2,
 .markdown-rendered h3,
@@ -1447,9 +1458,11 @@ body[data-slug="chess"] .sidebar.right .graph {
 
 .chess-rating b {
   color: var(--dark);
-  font-family: var(--headerFont);
-  font-size: 1.9rem;
-  font-weight: 500;
+  font-family: var(--bodyFont);
+  font-size: 1.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
@@ -2687,9 +2700,14 @@ body:not([data-slug="index"]) .playhtml-cursor-name {
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    margin: 0 0 1rem;
-    padding: 0.15rem 0 0.58rem;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 0.58rem;
     border-bottom: 1px solid var(--lightgray);
+    position: relative;
+    z-index: 2;
   }
 
   .garden-mobile-brand {
@@ -2736,6 +2754,32 @@ body:not([data-slug="index"]) .playhtml-cursor-name {
     display: none;
   }
 
+  .garden-shell {
+    padding-top: 0.75rem;
+  }
+
+  body[data-slug^="work"] .garden-mobile-links a[data-nav="work"],
+  body[data-slug^="notes"] .garden-mobile-links a[data-nav="notes"],
+  body[data-slug^="library"] .garden-mobile-links a[data-nav="library"],
+  body[data-slug="chess"] .garden-mobile-links a[data-nav="chess"],
+  body[data-slug="cv"] .garden-mobile-links a[data-nav="cv"],
+  body[data-slug="about"] .garden-mobile-links a[data-nav="about"] {
+    color: var(--dark);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  /* Interior pages use the same global header as the landing page. */
+  body:not([data-slug="index"]):not([data-slug="cv"]) .page > #quartz-body {
+    grid-template-areas: "grid-center" "grid-footer" !important;
+    grid-template-rows: auto auto;
+    padding: 0 0.4rem;
+  }
+
+  body:not([data-slug="index"]):not([data-slug="cv"]) .sidebar {
+    display: none !important;
+  }
+
   .garden-article {
     padding: 1.15rem 1rem 1rem;
   }
@@ -2743,6 +2787,75 @@ body:not([data-slug="index"]) .playhtml-cursor-name {
   body:not([data-slug="index"]):not([data-slug="cv"]) .center {
     margin: 0.45rem 0.4rem 1.4rem;
     padding: 1rem 0.85rem 1.1rem;
+  }
+
+  body:not([data-slug="index"]):not([data-slug="cv"]) .page-header {
+    margin-top: 0.65rem;
+  }
+
+  .breadcrumbs {
+    margin-bottom: 0.65rem;
+  }
+
+  .breadcrumb-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.45rem;
+  }
+
+  .breadcrumb-element {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .breadcrumb-element:last-child {
+    display: none;
+  }
+
+  .breadcrumb-element:nth-last-child(2) p {
+    display: none;
+  }
+
+  .breadcrumb-container:not(:has(.breadcrumb-element:nth-child(3))) .breadcrumb-element:last-child {
+    display: inline-flex;
+  }
+
+  .breadcrumb-container:not(:has(.breadcrumb-element:nth-child(3))) .breadcrumb-element:nth-last-child(2) p {
+    display: inline;
+  }
+
+  .heading-collapse-indicator,
+  .collapse-indicator {
+    display: none !important;
+  }
+
+  .article-title {
+    margin-bottom: 0.45rem;
+    font-size: clamp(2.35rem, 10vw, 3.2rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+
+  .content-meta {
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .tags,
+  .tag-list {
+    margin-bottom: 1.15rem;
+  }
+
+  /* Justification works in the desktop measure; on a phone it opens awkward
+     rivers between words, so mobile keeps the same type left-aligned. */
+  .garden-article > p:not(.eyebrow):not(.signoff),
+  article .markdown-rendered > p,
+  article .markdown-rendered > .el-p > p {
+    text-align: left;
+    text-align-last: auto;
+    -webkit-hyphens: manual;
+    hyphens: manual;
   }
 
   .garden-article,

@@ -21,12 +21,12 @@ configuration:
     cdnCaching: true
     typography:
       header:
-        name: Fraunces
-        weights: [400, 500, 600]
+        name: IM Fell DW Pica
+        weights: [400]
         includeItalic: true
       body:
-        name: Newsreader
-        weights: [400, 500]
+        name: Inter
+        weights: [400, 500, 600, 700]
         includeItalic: true
       code: IBM Plex Mono
     colors:

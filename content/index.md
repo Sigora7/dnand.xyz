@@ -19,17 +19,6 @@ date: 2026-12-07
 </aside>
 
 <main class="garden-center">
-<nav class="garden-mobile-nav" aria-label="Primary">
-<a class="garden-mobile-brand" href="/">dnand</a>
-<div class="garden-mobile-links">
-<a href="/work/">Work</a>
-<a href="/notes/">Notes</a>
-<a href="/library/">Library</a>
-<a href="/chess">Chess</a>
-<a href="/cv">CV</a>
-<a href="/about">About</a>
-</div>
-</nav>
 <div class="garden-topbar">
 <ul class="presence-strip" data-presence-strip data-state="connecting" aria-label="Visitors here">
 <li class="presence-empty">connecting</li>

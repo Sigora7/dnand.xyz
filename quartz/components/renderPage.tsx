@@ -482,6 +482,31 @@ export function renderPage(
         >
           <canvas class="vortex-bg__canvas" aria-hidden="true" />
         </div>
+        <nav class="garden-mobile-nav" aria-label="Primary">
+          <a class="garden-mobile-brand" href="/">
+            dnand
+          </a>
+          <div class="garden-mobile-links">
+            <a data-nav="work" href="/work/">
+              Work
+            </a>
+            <a data-nav="notes" href="/notes/">
+              Notes
+            </a>
+            <a data-nav="library" href="/library/">
+              Library
+            </a>
+            <a data-nav="chess" href="/chess">
+              Chess
+            </a>
+            <a data-nav="cv" href="/cv">
+              CV
+            </a>
+            <a data-nav="about" href="/about">
+              About
+            </a>
+          </div>
+        </nav>
         <div id="quartz-root" class="page" data-frame={frame.name}>
           <Body {...componentData}>
             {[
