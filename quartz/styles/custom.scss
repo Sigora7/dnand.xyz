@@ -3039,6 +3039,19 @@ body:not([data-slug="index"]) .playhtml-cursor-name {
   text-wrap: balance;
 }
 
+body[data-slug="index"] .garden-left .graph {
+  margin: 0;
+}
+
+body[data-slug="index"] .garden-left .graph > h3 {
+  display: none;
+}
+
+body[data-slug="index"] .garden-left .graph > .graph-outer {
+  height: 17rem;
+  margin: 0.35rem 0 0;
+}
+
 .garden-graph {
   position: relative;
   width: 100%;

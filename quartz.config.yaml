@@ -3,7 +3,7 @@ configuration:
   pageTitle: "David's Tensor Garden"
   pageTitleSuffix: ""
   enableSPA: true
-  enablePopovers: true
+  enablePopovers: false
   prefetch: viewport
   analytics: null
   locale: en-US

@@ -456,7 +456,7 @@ export function renderPage(
   // Bump this when the global background or presence scripts change. Static
   // files are served with a four-hour cache, so a versioned URL makes sure a
   // previous deployment's colours are not painted before the new script runs.
-  const siteAssetVersion = "cobalt-5"
+  const siteAssetVersion = "cobalt-6"
   // Under --serve the dev server serves the site below --baseDir (not baseUrl's path)
   const basePath = siteBasePath(componentData.ctx.argv, cfg.baseUrl)
   const doc = (
@@ -598,5 +598,6 @@ export function renderPage(
 
   return "<!DOCTYPE html>\n" + render(doc)
 }
+
 
 
