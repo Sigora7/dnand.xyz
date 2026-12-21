@@ -40,6 +40,7 @@
   });
 
   let started = false;
+  let startScheduled = false;
   let client = null;
 
   function nodes() {
@@ -154,7 +155,7 @@
   async function start() {
     if (started) return;
     const { strip } = nodes();
-    if (!strip) return;
+    if (!strip || strip.getClientRects().length === 0) return;
     started = true;
     const guard = setTimeout(() => quiet("No other nodes are visible right now."), 20000);
     try {
@@ -185,16 +186,30 @@
     }
   }
 
+  function scheduleStart() {
+    if (started || startScheduled) return;
+    startScheduled = true;
+    const run = () => {
+      startScheduled = false;
+      void start();
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(run, { timeout: 1200 });
+    } else {
+      window.setTimeout(run, 250);
+    }
+  }
+
   document.addEventListener("nav", () => {
     window.setTimeout(() => {
       if (started) refresh();
-      else void start();
+      else scheduleStart();
     }, 0);
   });
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => void start(), { once: true });
+    document.addEventListener("DOMContentLoaded", scheduleStart, { once: true });
   } else {
-    void start();
+    scheduleStart();
   }
 })();

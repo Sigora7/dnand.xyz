@@ -224,8 +224,9 @@
     }
     var cores = navigator.hardwareConcurrency || 4;
     var memory = navigator.deviceMemory || 4;
-    if (cores <= 4 || memory <= 4) return coarse ? "low" : "balanced";
-    return coarse ? "balanced" : "high";
+    if (coarse) return "low";
+    if (cores <= 4 || memory <= 4) return "balanced";
+    return "high";
   }
 
   // -------------------------------------------------------------------------
@@ -1434,7 +1435,17 @@
   function boot() {
     if (booted || !doc) return;
     booted = true;
-    scan(doc);
+    // Let the document paint before compiling shaders and initialising WebGL.
+    // The CSS wash remains visible while the canvas fades in.
+    if (typeof global.requestIdleCallback === "function") {
+      global.requestIdleCallback(function () {
+        scan(doc);
+      }, { timeout: 900 });
+    } else {
+      global.setTimeout(function () {
+        scan(doc);
+      }, 180);
+    }
     doc.addEventListener("nav", function () {
       scan(doc);
     });

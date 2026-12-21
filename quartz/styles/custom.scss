@@ -1420,6 +1420,10 @@ body[data-slug="chess"] .sidebar.right .graph {
   text-transform: uppercase;
 }
 
+.chess-status .chess-updated::before {
+  content: " · ";
+}
+
 .chess-ratings {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2672,6 +2676,241 @@ body:not([data-slug="index"]) .playhtml-cursor-name {
     line-height: 1.7;
   }
 
+}
+
+.garden-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .garden-mobile-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 0 0 1rem;
+    padding: 0.15rem 0 0.58rem;
+    border-bottom: 1px solid var(--lightgray);
+  }
+
+  .garden-mobile-brand {
+    flex: 0 0 auto;
+    color: var(--dark);
+    font-family: var(--headerFont);
+    font-size: 1.65rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+  }
+
+  .garden-mobile-links {
+    display: flex;
+    align-items: center;
+    gap: 0.78rem;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    font-family: var(--codeFont);
+    font-size: 0.63rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .garden-mobile-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .garden-mobile-links a {
+    color: var(--secondary);
+    padding: 0.4rem 0;
+    text-decoration: none;
+  }
+
+  .garden-mobile-links a:hover {
+    color: var(--tertiary);
+  }
+
+  .garden-topbar {
+    display: none;
+  }
+
+  .garden-article {
+    padding: 1.15rem 1rem 1rem;
+  }
+
+  body:not([data-slug="index"]):not([data-slug="cv"]) .center {
+    margin: 0.45rem 0.4rem 1.4rem;
+    padding: 1rem 0.85rem 1.1rem;
+  }
+
+  .garden-article,
+  .glass-panel,
+  body:not([data-slug="index"]):not([data-slug="cv"]) .center {
+    background: rgba(250, 247, 240, 0.38);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  html[saved-theme="dark"] .garden-article,
+  html[saved-theme="dark"] .glass-panel,
+  html[saved-theme="dark"] body:not([data-slug="index"]):not([data-slug="cv"]) .center {
+    background: rgba(14, 19, 32, 0.48);
+  }
+
+  /* Long tables scroll inside their own panel instead of widening the page. */
+  .table-container {
+    max-width: 100%;
+    margin: 0.75rem 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-container table {
+    font-size: 0.78rem;
+  }
+
+  .table-container th,
+  .table-container td {
+    padding: 0.42rem 0.38rem;
+  }
+
+  /* Work index: turn the four-column Bases table into readable rows. */
+  body[data-slug^="work"] .table-container:has(.bases-table) {
+    overflow: visible;
+    margin: 0.6rem 0;
+  }
+
+  body[data-slug^="work"] .bases-table-wrapper {
+    overflow: visible;
+  }
+
+  body[data-slug^="work"] .bases-table {
+    display: block;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  body[data-slug^="work"] .bases-table thead {
+    display: none;
+  }
+
+  body[data-slug^="work"] .bases-table tbody {
+    display: block;
+  }
+
+  body[data-slug^="work"] .bases-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem 0.75rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--lightgray);
+  }
+
+  body[data-slug^="work"] .bases-table td {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+    text-align: left !important;
+    white-space: normal;
+  }
+
+  body[data-slug^="work"] .bases-table td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 1rem;
+  }
+
+  body[data-slug^="work"] .bases-table td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    color: var(--gray);
+    font-family: var(--codeFont);
+    font-size: 0.62rem;
+  }
+
+  body[data-slug^="work"] .bases-table td:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    color: var(--gray);
+    font-family: var(--codeFont);
+    font-size: 0.66rem;
+    line-height: 1.55;
+  }
+
+  body[data-slug^="work"] .bases-table td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    text-align: right !important;
+    color: var(--gray);
+    font-family: var(--codeFont);
+    font-size: 0.58rem;
+  }
+
+  body[data-slug^="work"] .bases-table .bases-list {
+    display: inline;
+  }
+
+  /* Chess: compact dashboard, readable chart, and a table that fits. */
+  body[data-slug="chess"] .chess-dashboard {
+    margin: 1rem 0 1.4rem;
+    padding: 0.9rem 0.9rem 0.8rem;
+  }
+
+  body[data-slug="chess"] .chess-ratings {
+    gap: 0.75rem 0.9rem;
+    margin: 0.85rem 0;
+  }
+
+  body[data-slug="chess"] .chess-rating b {
+    font-size: 1.65rem;
+  }
+
+  body[data-slug="chess"] .chess-rating small {
+    font-size: 0.52rem;
+  }
+
+  body[data-slug="chess"] .chess-status {
+    font-size: 0.57rem;
+    line-height: 1.7;
+  }
+
+  body[data-slug="chess"] .chess-status .chess-updated {
+    display: block;
+  }
+
+  body[data-slug="chess"] .chess-status .chess-updated::before {
+    content: none;
+  }
+
+  body[data-slug="chess"] .markdown-rendered p:has(> img[src*="chess-progression"]) {
+    overflow-x: auto;
+    margin: 1rem 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body[data-slug="chess"] .markdown-rendered img[src*="chess-progression"] {
+    width: 560px;
+    max-width: none;
+    min-width: 560px;
+  }
+
+  body[data-slug="chess"] .table-container {
+    overflow-x: auto;
+  }
+
+  body[data-slug="chess"] .table-container table {
+    width: 100%;
+    font-size: 0.74rem;
+  }
+
+  body[data-slug="chess"] .table-container th,
+  body[data-slug="chess"] .table-container td {
+    padding: 0.42rem 0.32rem;
+    white-space: nowrap;
+  }
 }
 
 @media print {
