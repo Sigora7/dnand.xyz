@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tensor dreamfield cube">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#303827"/>
+      <stop offset="0.52" stop-color="#1b241a"/>
+      <stop offset="1" stop-color="#10150f"/>
+    </linearGradient>
+    <radialGradient id="tileGlow" cx="0.28" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#8b9a61" stop-opacity="0.16"/>
+      <stop offset="0.65" stop-color="#2f3d2b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orange" x1="0.15" y1="0" x2="0.88" y2="0.95">
+      <stop offset="0" stop-color="#ffc056"/>
+      <stop offset="0.48" stop-color="#ff8d36"/>
+      <stop offset="1" stop-color="#f55c25"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0.12" y1="0.15" x2="0.9" y2="0.9">
+      <stop offset="0" stop-color="#c3ed7d"/>
+      <stop offset="0.43" stop-color="#8ee265"/>
+      <stop offset="1" stop-color="#45bd78"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0.08" y1="0.05" x2="0.9" y2="0.95">
+      <stop offset="0" stop-color="#4e81f1"/>
+      <stop offset="0.52" stop-color="#315ddc"/>
+      <stop offset="1" stop-color="#1f3bb9"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0.08" y1="0" x2="0.88" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.44" stop-color="#e4f0ff"/>
+      <stop offset="0.76" stop-color="#bdd8f7"/>
+      <stop offset="1" stop-color="#8cb4e7"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0.27" cy="0.2" r="0.68">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.47"/>
+      <stop offset="0.48" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="0.58" cy="0.94" r="0.68">
+      <stop offset="0" stop-color="#121c35" stop-opacity="0.27"/>
+      <stop offset="0.7" stop-color="#121c35" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0.15" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.44" stop-color="#ffffff" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.22"/>
+    </linearGradient>
+    <clipPath id="tileClip">
+      <rect x="12" y="12" width="488" height="488" rx="112"/>
+    </clipPath>
+    <clipPath id="cubeClip">
+      <rect x="93" y="87" width="326" height="338" rx="98"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#tileClip)">
+    <rect x="12" y="12" width="488" height="488" fill="url(#tile)"/>
+    <rect x="12" y="12" width="488" height="488" fill="url(#tileGlow)"/>
+    <rect x="25" y="25" width="462" height="462" rx="101" fill="none" stroke="#b4c18b" stroke-opacity="0.2" stroke-width="4"/>
+    <rect x="106" y="105" width="308" height="322" rx="101" fill="#070d09" opacity="0.64"/>
+  </g>
+
+  <g clip-path="url(#cubeClip)">
+    <rect x="93" y="87" width="326" height="338" fill="url(#ice)"/>
+    <path d="M256 256 C 282 204 344 166 419 87 L 93 87 C 168 166 230 204 256 256 Z" fill="url(#orange)"/>
+    <path d="M256 256 C 230 204 168 166 93 87 L 93 425 C 168 346 230 308 256 256 Z" fill="url(#green)"/>
+    <path d="M256 256 C 230 308 168 346 93 425 L 419 425 C 344 346 282 308 256 256 Z" fill="url(#blue)"/>
+    <rect x="93" y="87" width="326" height="338" fill="url(#shade)"/>
+    <rect x="93" y="87" width="326" height="338" fill="url(#shine)"/>
+    <rect x="93" y="87" width="326" height="338" rx="98" fill="url(#edge)"/>
+    <rect x="93" y="87" width="326" height="338" rx="98" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="3"/>
+  </g>
+</svg>
