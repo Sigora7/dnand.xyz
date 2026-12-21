@@ -1,4 +1,4 @@
-import { render } from "preact-render-to-string"
+﻿import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
 import { siteBasePath } from "../util/basePath"
@@ -112,7 +112,7 @@ export function pageResources(
 
   const contentIndexPath = joinSegments(baseDir, "static/contentIndex.json")
   // static/contentIndex.json is emitted by the content-index plugin, which may be disabled.
-  // Resolve to an empty index instead of rejecting so consumers (search, explorer, graph, …)
+  // Resolve to an empty index instead of rejecting so consumers (search, explorer, graph, â€¦)
   // degrade gracefully rather than throwing uncaught errors on every page.
   const contentIndexScript =
     `const fetchData = fetch("${contentIndexPath}")` +
@@ -456,7 +456,7 @@ export function renderPage(
   // Bump this when the global background or presence scripts change. Static
   // files are served with a four-hour cache, so a versioned URL makes sure a
   // previous deployment's colours are not painted before the new script runs.
-  const siteAssetVersion = "cobalt-3"
+  const siteAssetVersion = "cobalt-4"
   // Under --serve the dev server serves the site below --baseDir (not baseUrl's path)
   const basePath = siteBasePath(componentData.ctx.argv, cfg.baseUrl)
   const doc = (
@@ -483,9 +483,69 @@ export function renderPage(
           <canvas class="vortex-bg__canvas" aria-hidden="true" />
         </div>
         <nav class="garden-mobile-nav" aria-label="Primary">
-          <a class="garden-mobile-brand" href="/">
-            dnand
-          </a>
+          <div class="garden-mobile-top">
+            <a class="garden-mobile-brand" href="/">
+              David's Tensor Garden
+            </a>
+            <div class="garden-mobile-actions">
+              <button
+                type="button"
+                class="garden-icon-button"
+                data-site-search
+                aria-label="Search this site"
+                title="Search"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-4.2-4.2" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="garden-icon-button garden-theme-toggle"
+                data-theme-toggle
+                aria-label="Toggle light and dark colors"
+                title="Toggle colors"
+              >
+                <svg
+                  class="garden-icon-sun"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                >
+                  <circle cx="12" cy="12" r="3.8" />
+                  <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+                </svg>
+                <svg
+                  class="garden-icon-moon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20.4 15.5A8.6 8.6 0 0 1 8.5 3.6a8.6 8.6 0 1 0 11.9 11.9Z" />
+                </svg>
+              </button>
+            </div>
+          </div>
           <div class="garden-mobile-links">
             <a data-nav="work" href="/work/">
               Work
@@ -527,6 +587,8 @@ export function renderPage(
         </div>
         <script src={`/static/vortex-background.${siteAssetVersion}.js`} defer />
         <script type="module" src={`/static/home-presence.${siteAssetVersion}.js`} />
+        <script src={`/static/garden-graph.${siteAssetVersion}.js`} defer />
+        <script src={`/static/garden-controls.${siteAssetVersion}.js`} defer />
       </body>
       {pageResources.js
         .filter((resource) => resource.loadTime === "afterDOMReady")
@@ -536,3 +598,4 @@ export function renderPage(
 
   return "<!DOCTYPE html>\n" + render(doc)
 }
+
