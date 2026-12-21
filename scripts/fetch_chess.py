@@ -10,8 +10,13 @@ Uses only public Chess.com API data. No credentials, no private account access.
 from __future__ import annotations
 
 import datetime as dt
+import email.utils
 import json
+import random
 import re
+import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -25,11 +30,88 @@ JSON_OUT = ROOT / "content" / "data" / "chess.json"
 CONTROLS = ("rapid", "blitz", "bullet", "daily")
 COLORS = {"rapid": "#284c98", "blitz": "#c2571f", "bullet": "#77716a", "daily": "#a89f92"}
 
+# Chess.com asks API clients to identify themselves with contact details so
+# temporary edge blocks can be investigated. Its endpoint data refreshes at
+# most every 12 hours, so this hourly crawl stays intentionally small.
+USER_AGENT = (
+    "dnand.xyz-chess-refresh/1.0 "
+    "(username: sigoraseven; contact: hello@dnand.xyz)"
+)
+MAX_ATTEMPTS = 6
+BASE_RETRY_DELAY = 2.0
+MAX_RETRY_DELAY = 60.0
+MIN_REQUEST_INTERVAL = 0.35
+RETRYABLE_STATUS = {408, 425, 429, 500, 502, 503, 504}
+_last_request_at = 0.0
+
+
+def _wait_for_request_slot() -> None:
+    """Keep requests serial and spaced instead of bursting the endpoint."""
+    global _last_request_at
+    remaining = MIN_REQUEST_INTERVAL - (time.monotonic() - _last_request_at)
+    if remaining > 0:
+        time.sleep(remaining)
+    _last_request_at = time.monotonic()
+
+
+def _retry_after(headers) -> float | None:
+    """Read both forms of Retry-After: delay-seconds and an HTTP date."""
+    value = headers.get("Retry-After") if headers else None
+    if not value:
+        return None
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        try:
+            when = email.utils.parsedate_to_datetime(value)
+        except (TypeError, ValueError):
+            return None
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=dt.UTC)
+        return max(0.0, (when - dt.datetime.now(dt.UTC)).total_seconds())
+
+
+def _retry_delay(attempt: int, retry_after: float | None) -> float:
+    if retry_after is not None:
+        return min(MAX_RETRY_DELAY, retry_after) + random.random()
+    return min(MAX_RETRY_DELAY, BASE_RETRY_DELAY * (2 ** (attempt - 1))) + random.random()
+
 
 def get_json(url: str) -> dict:
-    request = urllib.request.Request(url, headers={"User-Agent": "dnand.xyz chess tracker"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8"))
+    last_error: Exception | None = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        _wait_for_request_slot()
+        request = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code not in RETRYABLE_STATUS:
+                raise
+            retry_after = _retry_after(exc.headers)
+            exc.close()
+        except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as exc:
+            last_error = exc
+            retry_after = None
+
+        if attempt == MAX_ATTEMPTS:
+            break
+        delay = _retry_delay(attempt, retry_after)
+        print(
+            f"Chess.com request temporarily failed ({last_error}); "
+            f"retrying in {delay:.1f}s (attempt {attempt}/{MAX_ATTEMPTS})",
+            file=sys.stderr,
+        )
+        time.sleep(delay)
+
+    raise RuntimeError(f"Chess.com request failed after {MAX_ATTEMPTS} attempts: {url}") from last_error
 
 
 def fmt_date(timestamp: int | None) -> str:
@@ -159,20 +241,99 @@ def rating_block(stats: dict) -> str:
     return "\n".join(lines)
 
 
+def load_previous_series() -> dict[str, list[tuple[int, int]]]:
+    try:
+        payload = json.loads(JSON_OUT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    raw_series = payload.get("series") if isinstance(payload, dict) else {}
+    result: dict[str, list[tuple[int, int]]] = {control: [] for control in CONTROLS}
+    if not isinstance(raw_series, dict):
+        return result
+    for control in CONTROLS:
+        for point in raw_series.get(control, []):
+            if not isinstance(point, (list, tuple)) or len(point) < 2:
+                continue
+            try:
+                result[control].append((int(point[0]), int(point[1])))
+            except (TypeError, ValueError):
+                continue
+    return result
+
+
+def merge_series(
+    previous: dict[str, list[tuple[int, int]]],
+    fetched: dict[str, list[tuple[int, int]]],
+) -> dict[str, list[list[int]]]:
+    """Merge freshly fetched points over the previous snapshot.
+
+    A partial archive outage must not erase the existing chart. Fresh points
+    win when the same timestamp appears in both copies.
+    """
+    merged: dict[str, list[list[int]]] = {}
+    for control in CONTROLS:
+        by_timestamp = dict(previous.get(control, []))
+        by_timestamp.update(dict(fetched.get(control, [])))
+        merged[control] = [
+            [timestamp, by_timestamp[timestamp]] for timestamp in sorted(by_timestamp)
+        ]
+    return merged
+
+
 def main() -> None:
-    stats = get_json(f"{API}/stats")
-    archives = get_json(f"{API}/games/archives").get("archives", [])
-    series: dict[str, list[tuple[int, int]]] = {control: [] for control in CONTROLS}
+    previous_series = load_previous_series()
+
+    # A temporary Chess.com outage should not turn the whole hourly job red.
+    # Keep the last good snapshot and let the next run try again.
+    try:
+        stats = get_json(f"{API}/stats")
+    except Exception as exc:
+        print(
+            f"WARNING: could not fetch Chess.com stats after retries: {exc}; "
+            "keeping the previous snapshot.",
+            file=sys.stderr,
+        )
+        return
+    if not isinstance(stats, dict) or not any(
+        isinstance(key, str) and key.startswith("chess_") for key in stats
+    ):
+        print(
+            "WARNING: Chess.com returned no recognised chess stats; "
+            "keeping the previous snapshot.",
+            file=sys.stderr,
+        )
+        return
+
+    try:
+        archives_payload = get_json(f"{API}/games/archives")
+        archives = archives_payload.get("archives", []) if isinstance(archives_payload, dict) else []
+        if not isinstance(archives, list):
+            archives = []
+    except Exception as exc:
+        print(
+            f"WARNING: could not fetch Chess.com archive index: {exc}; "
+            "keeping the previous chart series.",
+            file=sys.stderr,
+        )
+        archives = []
+
+    fetched_series: dict[str, list[tuple[int, int]]] = {control: [] for control in CONTROLS}
     by_day: dict[tuple[str, str], tuple[int, int]] = {}
 
     for month_url in archives[-8:]:
         try:
-            games = get_json(month_url).get("games", [])
-        except Exception:
+            payload = get_json(month_url)
+            games = payload.get("games", []) if isinstance(payload, dict) else []
+        except Exception as exc:
+            print(
+                f"WARNING: could not fetch archive {month_url}: {exc}; "
+                "continuing with available games.",
+                file=sys.stderr,
+            )
             continue
         for game in games:
             time_class = game.get("time_class")
-            if time_class not in series:
+            if time_class not in fetched_series:
                 continue
             for side in ("white", "black"):
                 player = game.get(side) or {}
@@ -186,7 +347,9 @@ def main() -> None:
                 by_day[(time_class, day)] = (end_time, rating)
 
     for (control, _day), point in sorted(by_day.items(), key=lambda item: item[1][0]):
-        series[control].append(point)
+        fetched_series[control].append(point)
+
+    series = merge_series(previous_series, fetched_series)
 
     SVG_OUT.parent.mkdir(parents=True, exist_ok=True)
     SVG_OUT.write_text(build_svg(series), encoding="utf-8")
