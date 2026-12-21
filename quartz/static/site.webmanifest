@@ -1,0 +1,13 @@
+{
+  "name": "David's Tensor Garden",
+  "short_name": "Tensor Garden",
+  "description": "A personal tensor garden on technology, networks, and systems.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "icons": [
+    { "src": "/static/icon-cube-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/static/icon-cube-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

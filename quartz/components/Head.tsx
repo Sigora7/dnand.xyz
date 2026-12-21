@@ -26,7 +26,7 @@ export default (() => {
     const url = new URL(`https://${cfg.baseUrl ?? "example.com"}`)
     const path = url.pathname as FullSlug
     const baseDir = fileData.slug === "404" ? path : pathToRoot(fileData.slug!)
-    const iconPath = joinSegments(baseDir, "static/icon-cube-v2.png")
+    const iconBase = joinSegments(baseDir, "static")
 
     // The page's public URL, as the sitemap lists it: `folder/` for `folder/index`,
     // no `index` for the home page, encoded.
@@ -109,8 +109,12 @@ export default (() => {
           </>
         )}
 
-        <link rel="icon" type="image/png" href={iconPath} />
-        <link rel="apple-touch-icon" href={iconPath} />
+        <link rel="icon" href={joinSegments(iconBase, "icon-cube.ico")} sizes="any" />
+        <link rel="icon" type="image/svg+xml" href={joinSegments(iconBase, "icon-cube.svg")} />
+        <link rel="icon" type="image/png" sizes="32x32" href={joinSegments(iconBase, "icon-cube-32.png")} />
+        <link rel="icon" type="image/png" sizes="16x16" href={joinSegments(iconBase, "icon-cube-16.png")} />
+        <link rel="apple-touch-icon" sizes="180x180" href={joinSegments(iconBase, "icon-cube-180.png")} />
+        <link rel="manifest" href={joinSegments(iconBase, "site.webmanifest")} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
 
