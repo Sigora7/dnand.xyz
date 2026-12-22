@@ -3440,6 +3440,24 @@ html[saved-theme="dark"] .garden-theme-toggle .garden-icon-moon {
   object-position: center;
 }
 
+.garden-banner .tensor-phase-banner-color,
+.garden-banner .tensor-phase-banner-pearl {
+  width: 82%;
+  max-width: 470px;
+}
+
+.garden-banner .tensor-phase-banner-pearl {
+  display: none;
+}
+
+html[saved-theme="dark"] .garden-banner .tensor-phase-banner-color {
+  display: none;
+}
+
+html[saved-theme="dark"] .garden-banner .tensor-phase-banner-pearl {
+  display: block;
+}
+
 .garden-mobile-top {
   display: flex;
   align-items: center;
@@ -3626,6 +3644,12 @@ html[saved-theme="dark"] .garden-theme-toggle .garden-icon-moon {
 
   .garden-banner {
     margin-bottom: 0.95rem;
+  }
+
+  .garden-banner .tensor-phase-banner-color,
+  .garden-banner .tensor-phase-banner-pearl {
+    width: 94%;
+    max-width: 460px;
   }
 
   .garden-search-dialog {
