@@ -81,8 +81,8 @@ html[saved-theme="dark"] body::before {
 
 @media all and ($desktop) {
   .page > #quartz-body {
-    grid-template-columns: 236px minmax(0, 1fr) 220px;
-    column-gap: 3.5rem;
+    grid-template-columns: 236px minmax(0, 1fr) 240px;
+    column-gap: 2.2rem;
   }
 }
 
@@ -90,6 +90,67 @@ html[saved-theme="dark"] body::before {
   .page > #quartz-body {
     grid-template-columns: 220px minmax(0, 1fr);
     column-gap: 2.5rem;
+  }
+}
+
+// Keep the same left-graph / centre-reading / right-index format on smaller
+// laptops instead of dropping the navigation rail at the tablet breakpoint.
+@media all and (min-width: 961px) and (max-width: 1199px) {
+  .page > #quartz-body {
+    grid-template-columns: 180px minmax(0, 1fr) 210px;
+    grid-template-areas:
+      "grid-sidebar-left grid-header grid-sidebar-right"
+      "grid-sidebar-left grid-center grid-sidebar-right"
+      "grid-sidebar-left grid-footer grid-sidebar-right";
+    column-gap: 1.25rem;
+  }
+
+  .page > #quartz-body .sidebar {
+    padding-top: 2.2rem;
+  }
+
+  .page > #quartz-body .sidebar.right {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .sidebar.left > .page-title {
+    font-size: 1.5rem;
+  }
+
+  .sidebar.left .graph > .graph-outer {
+    height: 14rem;
+  }
+
+  .sidebar.left > .flex-component {
+    padding-top: 1rem;
+  }
+
+  .sidebar.right .explorer ul {
+    font-size: 0.92rem;
+  }
+
+  body[data-slug^="work"] .markdown-rendered table {
+    font-size: 0.74rem;
+  }
+
+  body[data-slug^="work"] .markdown-rendered th,
+  body[data-slug^="work"] .markdown-rendered td {
+    padding-right: 0.35rem;
+    padding-left: 0.35rem;
+  }
+
+  body[data-slug^="work"] .bases-table-wrapper {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  body[data-slug^="work"] .bases-table {
+    min-width: 30rem;
   }
 }
 
@@ -139,21 +200,7 @@ body[data-slug="work"] .page-listing {
   border-top: 1px solid var(--lightgray);
 }
 
-// Home and work get the margin back; the reading column does the work.
-@media all and (min-width: 801px) {
-  body[data-slug="index"] .page > #quartz-body,
-  body[data-slug^="work"] .page > #quartz-body {
-    grid-template-columns: 236px minmax(0, 1fr) 0;
-  }
-}
-
-body[data-slug="index"] .sidebar.right,
-body[data-slug^="work"] .sidebar.right {
-  display: none;
-}
-
-// The right margin is for the garden, not for the index pages.
-body[data-slug^="tags"] .sidebar.right {
+body[data-slug="index"] .sidebar.right {
   display: none;
 }
 
@@ -233,22 +280,43 @@ body[data-slug^="tags"] .sidebar.right {
 .sidebar.left > .graph {
   order: 2;
   flex: 0 0 auto;
-  margin-top: 1.2rem;
+  margin-top: 0.6rem;
+}
+
+.sidebar.left > .page-title {
+  margin: 0 0 0.7rem;
+  font-family: var(--headerFont);
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.sidebar.left .page-title a::after {
+  display: none;
 }
 
 .sidebar.left .graph > h3 {
   margin: 0;
-  color: var(--gray);
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--lightgray);
+  color: var(--darkgray);
   font-family: var(--codeFont);
-  font-size: 0.62rem;
+  font-size: 0;
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.sidebar.left .graph > h3::after {
+  content: "Neighbourhood";
+  font-size: 0.6rem;
 }
 
 .sidebar.left .graph > .graph-outer {
   height: 17rem;
-  margin: 0.45rem 0 0;
+  margin: 0.35rem 0 0;
   border: 1px solid var(--lightgray);
   border-radius: 4px;
   background: color-mix(in srgb, var(--lightgray) 20%, transparent);
@@ -275,63 +343,83 @@ body[data-slug^="tags"] .sidebar.right {
   flex-wrap: wrap;
 }
 
-.sidebar.left .explorer .title-button h2 {
-  color: var(--gray);
-  font-family: var(--codeFont);
-  font-size: 0.64rem;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.sidebar.left .explorer .title-button {
-  padding: 0;
-  cursor: default;
-  pointer-events: none;
-}
-
-.sidebar.left .explorer .title-button .fold {
-  display: none;
-}
-
-.sidebar.left .explorer-content {
-  display: block !important;
-  flex: 1 1 auto;
-  height: auto !important;
-  min-height: 0;
-  max-height: none !important;
-  margin-top: 0.6rem;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  overscroll-behavior: auto;
+.sidebar.right {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--gray) 38%, transparent) transparent;
 }
 
-.sidebar.left .explorer-content::-webkit-scrollbar {
+.sidebar.right::-webkit-scrollbar {
   width: 5px;
 }
 
-.sidebar.left .explorer-content::-webkit-scrollbar-track {
+.sidebar.right::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.sidebar.left .explorer-content::-webkit-scrollbar-thumb {
+.sidebar.right::-webkit-scrollbar-thumb {
   border-radius: 999px;
   background: color-mix(in srgb, var(--gray) 38%, transparent);
 }
 
-.sidebar.left .explorer ul {
+// The navigation index lives in the right rail on every page, mirroring the
+// landing page. All folders stay open so the whole site is one clickable,
+// scrollable list rather than a set of expanding trees.
+.sidebar.right > .explorer {
+  order: 1;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0 0 1.4rem;
+  overflow: visible;
+}
+
+.sidebar.right > .toc {
+  order: 2;
+}
+
+.sidebar.right .explorer .title-button {
+  display: flex;
+  width: 100%;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--lightgray);
+  cursor: default;
+  pointer-events: none;
+}
+
+.sidebar.right .explorer .title-button h2 {
+  margin: 0;
+  color: var(--darkgray);
+  font-family: var(--codeFont);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sidebar.right .explorer .title-button .fold {
+  display: none;
+}
+
+.sidebar.right .explorer-content {
+  display: block !important;
+  height: auto !important;
+  max-height: none !important;
+  margin-top: 0.35rem;
+  overflow: visible !important;
+}
+
+.sidebar.right .explorer ul {
   max-height: none !important;
   overflow: visible !important;
   font-family: var(--headerFont);
-  font-size: 0.94rem;
+  font-size: 1rem;
   letter-spacing: 0;
-  line-height: 1.55;
+  line-height: 1.35;
 }
 
-.sidebar.left .explorer a,
-.sidebar.left .explorer .folder-title {
+.sidebar.right .explorer a,
+.sidebar.right .explorer .folder-title {
   color: var(--darkgray);
   font-family: var(--headerFont);
   letter-spacing: 0;
@@ -339,27 +427,27 @@ body[data-slug^="tags"] .sidebar.right {
   text-decoration: none;
 }
 
-.sidebar.left .explorer a:hover,
-.sidebar.left .explorer .folder-title:hover {
+.sidebar.right .explorer a:hover,
+.sidebar.right .explorer .folder-title:hover {
   color: var(--secondary);
 }
 
-.sidebar.left .explorer .folder-icon {
+.sidebar.right .explorer .folder-icon {
   display: none !important;
 }
 
-.sidebar.left .explorer .nav-folder.is-collapsed > .folder-outer,
-.sidebar.left .explorer .folder-outer {
+.sidebar.right .explorer .nav-folder.is-collapsed > .folder-outer,
+.sidebar.right .explorer .folder-outer {
   display: block !important;
 }
 
-.sidebar.left .explorer .folder-button {
+.sidebar.right .explorer .folder-button {
   cursor: pointer;
 }
 
 // The folder index is already represented by the folder itself.
-.sidebar.left .explorer a[data-path="work/index.md"],
-.sidebar.left .explorer a[data-path="notes/index.md"] {
+.sidebar.right .explorer a[data-path="work/index.md"],
+.sidebar.right .explorer a[data-path="notes/index.md"] {
   display: none;
 }
 
@@ -2695,7 +2783,28 @@ body:not([data-slug="index"]) .playhtml-cursor-name {
   display: none !important;
 }
 
-@media (max-width: 1120px) {
+@media (min-width: 961px) and (max-width: 1199px) {
+  .garden-shell {
+    grid-template-columns: 11rem minmax(0, 1fr) 12rem;
+    gap: 1.25rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .garden-desktop-brand {
+    font-size: 1.5rem;
+  }
+
+  .garden-right {
+    display: block;
+  }
+
+  .garden-right .rail-list a {
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 960px) {
   .garden-shell {
     grid-template-columns: 13rem minmax(0, 42rem);
     gap: 2rem;
