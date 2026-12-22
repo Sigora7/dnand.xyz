@@ -1,4 +1,4 @@
-// Put Quartz's own graph view in the landing page's left neighbourhood rail.
+// Put Quartz's own graph view in the left neighbourhood rail on every page.
 // The graph itself is rendered by @quartz-community/graph, so it has the same
 // nodes, colours, layout, focus behaviour, and click handling as the library.
 (() => {
@@ -7,13 +7,22 @@
 
   function placeGraph() {
     if (window.matchMedia("(max-width: 860px)").matches) return;
-    const left = document.querySelector(".garden-left");
-    if (!left) return;
     const graph = document.querySelector(".sidebar .graph");
     if (!graph) return;
-    const heading = left.querySelector(".rail-head");
-    if (!heading) return;
-    if (graph.parentElement !== left) heading.insertAdjacentElement("afterend", graph);
+    const home = document.querySelector(".garden-left");
+    if (home) {
+      const heading = home.querySelector(".rail-head");
+      if (!heading) return;
+      if (graph.parentElement !== home) heading.insertAdjacentElement("afterend", graph);
+      return;
+    }
+    const left = document.querySelector(".sidebar.left");
+    if (!left) return;
+    const title = left.querySelector(".page-title");
+    if (graph.parentElement !== left) {
+      if (title) title.insertAdjacentElement("afterend", graph);
+      else left.prepend(graph);
+    }
   }
 
   function schedule() {

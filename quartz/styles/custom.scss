@@ -226,17 +226,50 @@ body[data-slug^="tags"] .sidebar.right {
   order: 1;
 }
 
-.sidebar.left > .explorer {
+.sidebar.left {
+  overflow: hidden;
+}
+
+.sidebar.left > .graph {
   order: 2;
-  margin-top: 2.4rem;
+  flex: 0 0 auto;
+  margin-top: 1.2rem;
+}
+
+.sidebar.left .graph > h3 {
+  margin: 0;
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sidebar.left .graph > .graph-outer {
+  height: 17rem;
+  margin: 0.45rem 0 0;
+  border: 1px solid var(--lightgray);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--lightgray) 20%, transparent);
+}
+
+.sidebar.left > .explorer {
+  order: 3;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  margin-top: 1.2rem;
 }
 
 .sidebar.left > .spacer {
-  order: 3;
+  order: 4;
 }
 
 .sidebar.left > .flex-component {
-  order: 4;
+  order: 5;
   margin-top: auto;
   padding-top: 2rem;
   flex-wrap: wrap;
@@ -253,27 +286,56 @@ body[data-slug^="tags"] .sidebar.right {
 
 .sidebar.left .explorer .title-button {
   padding: 0;
+  cursor: default;
+  pointer-events: none;
 }
 
 .sidebar.left .explorer .title-button .fold {
-  color: var(--gray);
+  display: none;
 }
 
 .sidebar.left .explorer-content {
-  margin-top: 0.8rem;
+  display: block !important;
+  flex: 1 1 auto;
+  height: auto !important;
+  min-height: 0;
+  max-height: none !important;
+  margin-top: 0.6rem;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--gray) 38%, transparent) transparent;
+}
+
+.sidebar.left .explorer-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar.left .explorer-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar.left .explorer-content::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gray) 38%, transparent);
 }
 
 .sidebar.left .explorer ul {
-  font-family: var(--codeFont);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  line-height: 1.9;
+  max-height: none !important;
+  overflow: visible !important;
+  font-family: var(--headerFont);
+  font-size: 0.94rem;
+  letter-spacing: 0;
+  line-height: 1.55;
 }
 
 .sidebar.left .explorer a,
 .sidebar.left .explorer .folder-title {
   color: var(--darkgray);
-  text-transform: uppercase;
+  font-family: var(--headerFont);
+  letter-spacing: 0;
+  text-transform: none;
   text-decoration: none;
 }
 
@@ -283,7 +345,16 @@ body[data-slug^="tags"] .sidebar.right {
 }
 
 .sidebar.left .explorer .folder-icon {
-  color: var(--gray);
+  display: none !important;
+}
+
+.sidebar.left .explorer .nav-folder.is-collapsed > .folder-outer,
+.sidebar.left .explorer .folder-outer {
+  display: block !important;
+}
+
+.sidebar.left .explorer .folder-button {
+  cursor: pointer;
 }
 
 // The folder index is already represented by the folder itself.
@@ -411,6 +482,9 @@ body[data-slug^="tags"] .sidebar.right {
 
 .sidebar.right .toc a {
   color: var(--darkgray);
+  font-family: var(--headerFont);
+  font-size: 0.94rem;
+  line-height: 1.35;
   text-decoration: none;
 }
 
@@ -2368,8 +2442,10 @@ body[data-slug="index"] .visitor-list li {
 .rail-list a {
   margin-right: auto;
   color: var(--darkgray);
-  font-family: var(--bodyFont);
-  font-size: 0.8rem;
+  font-family: var(--headerFont);
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
@@ -2742,8 +2818,12 @@ body:not([data-slug="index"]) .playhtml-cursor-name {
 
   .garden-mobile-links a {
     color: var(--secondary);
+    font-family: var(--headerFont);
+    font-size: 0.88rem;
+    letter-spacing: 0;
     padding: 0.4rem 0;
     text-decoration: none;
+    text-transform: none;
   }
 
   .garden-mobile-links a:hover {

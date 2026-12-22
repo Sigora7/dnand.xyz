@@ -163,8 +163,8 @@ plugins:
     options:
       title: Index
       folderClickBehavior: link
-      folderDefaultState: collapsed
-      useSavedState: true
+      folderDefaultState: open
+      useSavedState: false
     layout:
       position: left
       priority: 50
