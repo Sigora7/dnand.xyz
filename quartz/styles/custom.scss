@@ -3442,8 +3442,8 @@ html[saved-theme="dark"] .garden-theme-toggle .garden-icon-moon {
 
 .garden-banner .tensor-phase-banner-color,
 .garden-banner .tensor-phase-banner-pearl {
-  width: 86%;
-  max-width: 540px;
+  width: 100%;
+  max-width: none;
 }
 
 .garden-banner .tensor-phase-banner-pearl {
@@ -3649,7 +3649,7 @@ html[saved-theme="dark"] .garden-banner .tensor-phase-banner-pearl {
   .garden-banner .tensor-phase-banner-color,
   .garden-banner .tensor-phase-banner-pearl {
     width: 100%;
-    max-width: 520px;
+    max-width: none;
   }
 
   .garden-search-dialog {
