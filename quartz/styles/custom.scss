@@ -3447,6 +3447,8 @@ html[saved-theme="dark"] .garden-theme-toggle .garden-icon-moon {
 }
 
 .garden-banner.tensor-phase-banner {
+  margin-right: -2rem;
+  margin-left: -2rem;
   padding-right: 0;
   padding-left: 0;
 }
@@ -3649,6 +3651,11 @@ html[saved-theme="dark"] .garden-banner .tensor-phase-banner-pearl {
 
   .garden-banner {
     margin-bottom: 0.95rem;
+  }
+
+  .garden-banner.tensor-phase-banner {
+    margin-right: -1rem;
+    margin-left: -1rem;
   }
 
   .garden-banner .tensor-phase-banner-color,
