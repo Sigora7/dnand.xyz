@@ -3447,10 +3447,17 @@ html[saved-theme="dark"] .garden-theme-toggle .garden-icon-moon {
 }
 
 .garden-banner.tensor-phase-banner {
-  margin-right: -2rem;
-  margin-left: -2rem;
+  display: block;
   padding-right: 0;
   padding-left: 0;
+}
+
+.garden-banner.tensor-phase-banner .tensor-phase-banner-color,
+.garden-banner.tensor-phase-banner .tensor-phase-banner-pearl {
+  width: calc(100% + 2rem);
+  max-width: none;
+  margin-right: -1rem;
+  margin-left: -1rem;
 }
 
 .garden-banner .tensor-phase-banner-pearl {
@@ -3653,15 +3660,12 @@ html[saved-theme="dark"] .garden-banner .tensor-phase-banner-pearl {
     margin-bottom: 0.95rem;
   }
 
-  .garden-banner.tensor-phase-banner {
-    margin-right: -1rem;
-    margin-left: -1rem;
-  }
-
-  .garden-banner .tensor-phase-banner-color,
-  .garden-banner .tensor-phase-banner-pearl {
-    width: 100%;
+  .garden-banner.tensor-phase-banner .tensor-phase-banner-color,
+  .garden-banner.tensor-phase-banner .tensor-phase-banner-pearl {
+    width: calc(100% + 1rem);
     max-width: none;
+    margin-right: -0.5rem;
+    margin-left: -0.5rem;
   }
 
   .garden-search-dialog {
