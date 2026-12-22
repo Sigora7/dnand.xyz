@@ -32,8 +32,8 @@ date: 2026-12-07
 </div>
 
 <div class="garden-banner tensor-phase-banner">
-<img class="tensor-phase-banner-color" src="/static/tensor-phase-atlas-color.png" alt="Tensor phase atlas showing nine glass forms beneath their axis glyphs and phase labels." width="1600" height="378" decoding="async"/>
-<img class="tensor-phase-banner-pearl" src="/static/tensor-phase-atlas-pearl.png" alt="Pearl Edition tensor phase atlas showing nine porcelain forms beneath their axis glyphs and phase labels." width="1600" height="378" decoding="async"/>
+<img class="tensor-phase-banner-color" src="/static/tensor-phase-atlas-color.png" alt="Tensor phase atlas showing nine glass forms beneath their axis glyphs and phase labels." width="1490" height="378" decoding="async"/>
+<img class="tensor-phase-banner-pearl" src="/static/tensor-phase-atlas-pearl.png" alt="Pearl Edition tensor phase atlas showing nine porcelain forms beneath their axis glyphs and phase labels." width="1490" height="378" decoding="async"/>
 </div>
 
 <p><strong>Hello, my name is David.</strong> I’m a computer science graduate. I’m passionate about technology and how it is transforming not only the architecture of the world, but the infrastructure of our lives: we are becoming more efficient, leaner units of work.</p>
