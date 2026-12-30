@@ -83,10 +83,10 @@ export function IdGate() {
                     <div class="id-card-portrait">
                       <span class="id-card-portrait-frame">
                         <img
-                          src="/static/icon-cube-512.png"
+                          src="/static/id-card-portrait.webp"
                           alt=""
-                          width="512"
-                          height="512"
+                          width="480"
+                          height="480"
                           loading="eager"
                           draggable={false}
                         />
