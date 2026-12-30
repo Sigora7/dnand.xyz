@@ -3769,6 +3769,19 @@ html.id-gate-on body {
 
 html.id-gate-on .id-gate {
   display: flex;
+  animation: id-gate-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes id-gate-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .id-gate::after {
@@ -4133,38 +4146,23 @@ html[saved-theme="dark"] .id-card-face {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.3cqw;
+  justify-content: center;
+  gap: 0.9cqw;
   width: 28cqw;
 }
 
-.id-card-portrait-frame {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 25.4cqw;
-  aspect-ratio: 1;
-  overflow: hidden;
-  box-sizing: border-box;
-  border: 1px solid rgba(40, 76, 152, 0.42);
-  border-radius: 2.6cqw;
-  background:
-    radial-gradient(90% 90% at 30% 20%, rgba(255, 255, 255, 0.65), transparent 60%),
-    repeating-radial-gradient(
-      circle at 70% 30%,
-      rgba(40, 76, 152, 0.16) 0 1px,
-      transparent 1px 5px
-    ),
-    #f3ecda;
-  box-shadow: inset 0 0 0 0.8cqw rgba(255, 255, 255, 0.4);
-}
-
-.id-card-portrait-frame img {
-  position: absolute;
-  inset: 0;
+.id-card-face-art {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  overflow: visible;
+  color: #164550;
+}
+
+.id-card-face-art path,
+.id-card-face-art circle {
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .id-card-sign {
@@ -4594,4 +4592,46 @@ html[saved-theme="dark"] .id-card-face {
   .id-gate {
     display: none !important;
   }
+}
+
+// "ID card" button in the home rail: brings the gate back on demand.
+.rail-list .rail-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin: 0.05rem 0 0.15rem;
+  padding: 0.34rem 0.55rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--gray);
+  font-family: var(--codeFont);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.rail-list .rail-card-link::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 9px;
+  border: 1px solid currentColor;
+  border-radius: 1.5px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.rail-list .rail-card-link:hover {
+  border-color: var(--darkgray);
+  color: var(--dark);
+}
+
+.rail-list .rail-card-link:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
 }

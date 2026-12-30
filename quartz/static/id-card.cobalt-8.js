@@ -53,20 +53,43 @@
     card.setAttribute("aria-label", flipped ? BACK_LABEL : FRONT_LABEL);
   }
 
+  function resetCard(el) {
+    const card = el.querySelector("[data-id-card]");
+    if (card) {
+      card.classList.remove("is-flipped");
+      card.setAttribute("aria-pressed", "false");
+      card.setAttribute("aria-label", FRONT_LABEL);
+    }
+    el.classList.remove("is-leaving");
+  }
+
   function dismiss(el) {
     if (!el || el.classList.contains("is-leaving")) return;
     markSeen();
     window.scrollTo(0, 0);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.remove();
       hide();
+      el.classList.remove("is-leaving");
       return;
     }
     el.classList.add("is-leaving");
     window.setTimeout(() => {
-      el.remove();
       hide();
+      el.classList.remove("is-leaving");
     }, EXIT_MS);
+  }
+
+  function openGate() {
+    const el = gate();
+    if (!el) return;
+    resetCard(el);
+    hide();
+    window.scrollTo(0, 0);
+    void el.offsetWidth; // let display:none settle so the entrance animation replays
+    show();
+    bindTilt(el);
+    const card = el.querySelector("[data-id-card]");
+    if (card) window.setTimeout(() => card.focus({ preventScroll: true }), 60);
   }
 
   function bindTilt(el) {
@@ -104,7 +127,6 @@
       return;
     }
     if (document.body.dataset.slug !== "index" || seen()) {
-      el.remove();
       hide();
       return;
     }
@@ -115,6 +137,11 @@
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
+    if (target.closest("[data-id-open]")) {
+      event.preventDefault();
+      openGate();
+      return;
+    }
     const el = target.closest("[data-id-gate]");
     if (!el) return;
 

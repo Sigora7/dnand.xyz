@@ -81,16 +81,52 @@ export function IdGate() {
                   </div>
                   <div class="id-card-main">
                     <div class="id-card-portrait">
-                      <span class="id-card-portrait-frame">
-                        <img
-                          src="/static/id-card-portrait.webp"
-                          alt=""
-                          width="480"
-                          height="480"
-                          loading="eager"
-                          draggable={false}
+                      <svg
+                        class="id-card-face-art"
+                        viewBox="14 62 152 160"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="5.8"
+                        aria-hidden="true"
+                      >
+                        <defs>
+                          <radialGradient id="id-face-glow" cx="50%" cy="50%" r="55%">
+                            <stop offset="0" stop-color="#d9ece7" stop-opacity="0.75" />
+                            <stop offset="1" stop-color="#d9ece7" stop-opacity="0" />
+                          </radialGradient>
+                        </defs>
+                        <ellipse
+                          cx="100"
+                          cy="126"
+                          rx="80"
+                          ry="92"
+                          fill="url(#id-face-glow)"
+                          stroke="none"
                         />
-                      </span>
+                        <g transform="rotate(-1.5 100 120)">
+                          <path d="M 40 112 L 49 91 L 60 101 L 69 79 L 81 95 L 93 71 L 106 93 L 119 74 L 131 95 L 143 84 L 152 105 L 160 113" />
+                          <path d="M 61 125 Q 77 113 95 121" stroke-width="6.6" />
+                          <path d="M 106 120 Q 124 111 142 124" stroke-width="6.6" />
+                          <path d="M 65 138 Q 78 128 92 137" />
+                          <circle cx="80" cy="141" r="3.4" fill="currentColor" stroke="none" />
+                          <path d="M 73 146 Q 81 149 90 146" stroke-width="3.6" />
+                          <path d="M 108 137 Q 122 127 137 138" />
+                          <circle cx="124" cy="141" r="3.4" fill="currentColor" stroke="none" />
+                          <path d="M 115 146 Q 124 149 132 146" stroke-width="3.6" />
+                          <path d="M 103 130 C 103 142 102 154 101 164 Q 100 169 90 166" />
+                          <path d="M 70 176 Q 100 187 130 176" stroke-width="6.4" />
+                          <path d="M 80 188 Q 100 200 120 188" stroke-width="6.4" />
+                          <path d="M 45 150 L 43 160" />
+                          <path d="M 50 171 L 48 181" />
+                          <path d="M 58 191 L 55 200" />
+                          <path d="M 156 152 L 158 162" />
+                          <path d="M 151 173 L 153 183" />
+                          <path d="M 142 193 L 145 202" />
+                          <path d="M 84 209 L 86 215" />
+                          <path d="M 116 208 L 114 215" />
+                          <path d="M 30 147 Q 20 158 31 170" />
+                        </g>
+                      </svg>
                       <span class="id-card-sign">David Nnanna</span>
                     </div>
                     <div class="id-card-fields">
