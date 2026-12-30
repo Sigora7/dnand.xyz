@@ -53,10 +53,10 @@ export function IdGate() {
           David Nnanna: identity card
         </h2>
         <p id="id-gate-summary" class="id-gate-sr">
-          David Nnanna, IT support specialist. Credentials: CCNA and CompTIA Security+. Based in
-          Raleigh, North Carolina. Flip the card for stamps: Cisco CCNA, CompTIA Security+, B.S.
-          in Computer Science from Shaw University, Summa Cum Laude, 2025, plus projects
-          TriagePilot, AegisNet and RedThread.
+          David Nnanna, 27, computer science generalist. Credentials: CCNA and CompTIA Security+.
+          Based in Raleigh, North Carolina. Flip the card for stamps: Cisco CCNA, CompTIA
+          Security+, B.S. in Computer Science from Shaw University, Summa Cum Laude, 2025, plus
+          projects TriagePilot, AegisNet and RedThread.
         </p>
 
         <div class="id-card-scene">
@@ -135,8 +135,12 @@ export function IdGate() {
                         <span class="id-card-value">David Nnanna</span>
                       </div>
                       <div class="id-card-field">
+                        <span class="id-card-label">Age</span>
+                        <span class="id-card-value">27</span>
+                      </div>
+                      <div class="id-card-field id-card-field--role">
                         <span class="id-card-label">Role</span>
-                        <span class="id-card-value">IT Support Specialist</span>
+                        <span class="id-card-value">Computer Science Generalist</span>
                       </div>
                       <div class="id-card-field">
                         <span class="id-card-label">Credentials</span>

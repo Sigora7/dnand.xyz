@@ -599,7 +599,7 @@ export function renderPage(
         <script type="module" src={`/static/home-presence.${siteAssetVersion}.js`} />
         <script src={`/static/garden-graph.${siteAssetVersion}.js`} defer />
         <script src={`/static/garden-controls.${siteAssetVersion}.js`} defer />
-        <script src={`/static/id-card.${siteAssetVersion}.js`} defer />
+        <script src="/static/id-card.cobalt-9.js" defer />
       </body>
       {pageResources.js
         .filter((resource) => resource.loadTime === "afterDOMReady")

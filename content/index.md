@@ -70,7 +70,7 @@ date: 2026-12-07
 <ul class="rail-list rail-links">
 <li><a href="mailto:hello@dnand.xyz">Email</a></li>
 <li><a href="https://www.linkedin.com/in/dnnand/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-<li><button type="button" class="rail-card-link" data-id-open title="Show the identity card again">ID card</button></li>
+<li><button type="button" class="rail-card-link" data-id-open aria-label="Show the identity card" title="Show the identity card"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="rail-id-card-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect x="3" y="3.5" width="18" height="17" rx="3.4" fill="#fff"/><circle cx="9.45" cy="10" r="1.8" fill="#000"/><rect x="12.4" y="9.1" width="5.7" height="1.9" rx="0.95" fill="#000"/><rect x="5.8" y="12.9" width="6.6" height="3.8" rx="1.9" fill="#000"/><rect x="14.3" y="12.9" width="3.9" height="1.9" rx="0.95" fill="#000"/></mask><rect x="3" y="3.5" width="18" height="17" rx="3.4" fill="currentColor" mask="url(#rail-id-card-mask)"/></svg></button></li>
 </ul>
 </section>
 </aside>
