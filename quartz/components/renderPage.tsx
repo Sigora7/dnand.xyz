@@ -1,6 +1,7 @@
 import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
+import { IdGate } from "./IdGate"
 import { siteBasePath } from "../util/basePath"
 import {
   CSSResource,
@@ -463,6 +464,14 @@ export function renderPage(
     <html lang={lang} dir={direction}>
       <Head {...componentData} />
       <body data-slug={slug} data-basepath={basePath}>
+        {slug === "index" && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html:
+                "try{if(!sessionStorage.getItem('dnand-id-gate'))document.documentElement.classList.add('id-gate-on')}catch(e){document.documentElement.classList.add('id-gate-on')}",
+            }}
+          />
+        )}
         <style
           dangerouslySetInnerHTML={{
             __html:
@@ -482,6 +491,7 @@ export function renderPage(
         >
           <canvas class="vortex-bg__canvas" aria-hidden="true" />
         </div>
+        {slug === "index" && <IdGate />}
         <nav class="garden-mobile-nav" aria-label="Primary">
           <div class="garden-mobile-top">
             <a class="garden-mobile-brand" href="/">
@@ -589,6 +599,7 @@ export function renderPage(
         <script type="module" src={`/static/home-presence.${siteAssetVersion}.js`} />
         <script src={`/static/garden-graph.${siteAssetVersion}.js`} defer />
         <script src={`/static/garden-controls.${siteAssetVersion}.js`} defer />
+        <script src={`/static/id-card.${siteAssetVersion}.js`} defer />
       </body>
       {pageResources.js
         .filter((resource) => resource.loadTime === "afterDOMReady")
